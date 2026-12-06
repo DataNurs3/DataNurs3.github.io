@@ -159,8 +159,8 @@
       <div class="name-row">
         <h1>Adewunmi F. Akinsanya</h1>
       </div>
-      <p class="hero-title">Team Lead, Nurse Navigator · Business Intelligence and Data Visualization</p>
-      <p class="lede">Registered nurse and dual masters candidate who builds clear, decision ready dashboards from clinical, business, and operational data. My focus is the design side of data, turning messy data into visuals that technical and nontechnical audiences can act on, whether it comes from healthcare, sales, finance, or consumer markets.</p>
+      <p class="hero-title">Business Intelligence &amp; Data Visualization | Registered Nurse</p>
+      <p class="lede">I build Tableau and Power BI dashboards that help teams understand performance, spot trends, and decide what to investigate next. My projects span sales, finance, and healthcare. I’m a registered nurse pursuing an MBA in Organizational Leadership with a minor in Project Management, and an MS in Data Science at Eastern University.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/adewunmi-a-b8b508146" target="_blank" rel="noopener">View LinkedIn ↗</a>
         <a class="btn btn-ghost" href="#projects">See projects</a>
@@ -336,6 +336,106 @@
       </article>
 
       <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing scheduled dose outcomes for 1,000 doses: 78.3 percent on time, 15.3 percent delayed, and 6.4 percent missed; and inventory alerts for 24 drugs: 5 low stock and 9 expiring in 30 days">
+          <h4>Scheduled dose outcomes, 1,000 doses</h4>
+          <div class="hrow"><span class="hl">On time</span><div class="htrack"><div class="hfill" style="width:78%"></div></div><span class="hv">78.3%</span></div>
+          <div class="hrow"><span class="hl">Delayed</span><div class="htrack"><div class="hfill c" style="width:15%"></div></div><span class="hv">15.3%</span></div>
+          <div class="hrow"><span class="hl">Missed</span><div class="htrack"><div class="hfill c" style="width:6%"></div></div><span class="hv">6.4%</span></div>
+          <h4 style="margin-top:8px">Inventory alerts, 24 drugs</h4>
+          <div class="hrow"><span class="hl">Low stock</span><div class="htrack"><div class="hfill" style="width:56%"></div></div><span class="hv">5</span></div>
+          <div class="hrow"><span class="hl">Expiring</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">9</span></div>
+          <p class="vnote">Disposal cost totaled $11,186.05 across 180 disposal records, with expired stock as the top reason.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">4 dashboards</span><span class="tag">13 worksheets</span><span class="tag gold">Live demo</span></div>
+          <h3>Hospital Medication Inventory and Patient Safety Dashboard</h3>
+          <p>Built in Tableau from synthetic hospital medication inventory data, January to June 2026, covering 1,000 scheduled doses and 24 drugs across 4 units. The workbook brings inventory, administration, and disposal together in 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, built from 13 worksheets.</p>
+          <div class="kpis">
+            <div class="kpi"><b>$17,034.35</b><span>Total inventory value</span></div>
+            <div class="kpi"><b>5</b><span>Low stock count</span></div>
+            <div class="kpi"><b>9</b><span>Items expiring in 30 days</span></div>
+            <div class="kpi"><b>6.4%</b><span>Missed dose rate</span></div>
+            <div class="kpi"><b>$11,186.05</b><span>Disposal cost</span></div>
+          </div>
+          <ul>
+            <li>Overview KPIs show $17,034.35 in total inventory value, with 5 drugs at low stock and 9 items expiring in 30 days as of July 1, 2026</li>
+            <li>Of 1,000 scheduled doses, 78.3% were on time, 15.3% were delayed, and 6.4% were missed</li>
+            <li>Disposal totaled $11,186.05 across 180 records, with expired stock the top reason at 73 records, followed by partial dose waste at 41</li>
+          </ul>
+          <a class="demo-link" href="https://public.tableau.com/app/profile/adewunmi.akinsanya/viz/Hospital_Medication_Inventory_and_Patient_Safety_Dashboard/StockonHandbyUnitandDrug" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Tableau</span><span>4 Dashboards</span><span>13 Worksheets</span><span>3 Datasets</span></div>
+              <h4>Data</h4>
+              <p>Synthetic hospital medication data, January to June 2026: inventory for 24 drugs across 4 units, 1,000 scheduled doses, and 180 disposal records, joined on Drug Name.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Connected the three datasets in Tableau, inventory, administration, and disposal, and checked totals before charting, including total inventory value of $17,034.35.</li>
+                <li>Built the Overview dashboard with the headline KPIs: total inventory value, low stock count (5), items expiring in 30 days (9), and missed dose rate (6.4%).</li>
+                <li>Built Stock and Expiry, including Stock on Hand by Unit and Drug, so low stock and items nearing expiry can be spotted by unit.</li>
+                <li>Built Cost and Waste, including disposal cost by drug, covering $11,186.05 across 180 disposal records.</li>
+                <li>Built Patient Safety from the dose administration data, showing on time (78.3%), delayed (15.3%), and missed (6.4%) doses.</li>
+                <li>Formatted all 13 worksheets consistently and assembled them into the 4 dashboards, then published the workbook to Tableau Public.</li>
+              </ol>
+              <div class="try-box"><strong>What to try in the live demo</strong> Move between the 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, and start with Stock on Hand by Unit and Drug to see stock levels by unit.</div>
+              <h4>Deliverable</h4>
+              <p>Tableau workbook with 4 dashboards and 13 worksheets. Live demo linked above on Tableau Public.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+<article class="proj">
+        <div class="viz" role="img" aria-label="Bar chart of mean days of poor physical health in the past 30 days: people who did not exercise averaged 7.3 days compared with 2.7 days for people who exercised; people with a smoking history averaged 5.0 days compared with 3.0 days for people without">
+          <h4>Mean days physical health not good, past 30 days</h4>
+          <div class="hrow"><span class="hl">No exercise</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">7.3 days</span></div>
+          <div class="hrow"><span class="hl">Exercised</span><div class="htrack"><div class="hfill" style="width:37%"></div></div><span class="hv">2.7 days</span></div>
+          <h4 style="margin-top:8px">By smoking history</h4>
+          <div class="hrow"><span class="hl">Smoked 100+</span><div class="htrack"><div class="hfill c" style="width:68%"></div></div><span class="hv">5.0 days</span></div>
+          <div class="hrow"><span class="hl">Never</span><div class="htrack"><div class="hfill c" style="width:41%"></div></div><span class="hv">3.0 days</span></div>
+          <p class="vnote">Poor mental health days and poor physical health days moved together, with a correlation of r = 0.31 across 399,659 respondents.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">R</span><span class="tag">tidyverse + ggplot2</span><span class="tag">Regression modeling</span></div>
+          <h3>CDC BRFSS 2021 Health Analysis in R</h3>
+          <p>A two-part project in R analyzing CDC Behavioral Risk Factor Surveillance System 2021 survey data with tidyverse and ggplot2. Part 1 examined fruit intake, time since last routine checkup, and self-rated general health. Part 2 modeled days of poor physical health from days of poor mental health, exercise in the past 30 days, and lifetime smoking history.</p>
+          <div class="kpis">
+            <div class="kpi"><b>420,720</b><span>Rows after cleaning, Part 1</span></div>
+            <div class="kpi"><b>399,659</b><span>Rows retained, Part 2 (91.1%)</span></div>
+            <div class="kpi"><b>r = 0.31</b><span>Mental vs. physical health days</span></div>
+            <div class="kpi"><b>0.148</b><span>Best model adjusted R²</span></div>
+          </div>
+          <ul>
+            <li>Cleaned and recoded the survey data in R, converting fruit intake to servings per day, recoding “None” responses to 0 days, removing refused and don’t-know responses, and imputing the median for missing values</li>
+            <li>Built multiple and logistic regression models for general health in Part 1, and compared four linear models in Part 2; the best model included an interaction showing exercise weakens the link between poor mental health days and poor physical health days</li>
+            <li>People who did not exercise averaged 7.3 days of poor physical health compared with 2.7 days for people who exercised, and a smoking history was associated with about 2 more poor-health days on average</li>
+          </ul>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>R</span><span>tidyverse</span><span>ggplot2</span><span>Multiple Regression</span><span>Logistic Regression</span></div>
+              <h4>Data</h4>
+              <p>CDC Behavioral Risk Factor Surveillance System (BRFSS) 2021 survey. Part 1: 420,720 rows after cleaning. Part 2: 399,659 rows retained (91.1%).</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li><strong>Part 1, cleaning:</strong> Imported the BRFSS data in R, converted fruit intake to servings per day, and recoded checkup timing and general health for analysis.</li>
+                <li><strong>Part 1, modeling:</strong> Explored fruit intake, time since last routine checkup, and self-rated general health, then built multiple and logistic regression models for general health.</li>
+                <li><strong>Part 2, cleaning:</strong> Recoded “None” to 0 days, removed refused and don't-know responses, and imputed the median for missing values.</li>
+                <li><strong>Part 2, visualization:</strong> Charted group means with ggplot2, including exercise (7.3 vs. 2.7 poor-health days) and smoking history (5.0 vs. 3.0 days), and checked the mental / physical health correlation (r = 0.31).</li>
+                <li><strong>Part 2, modeling:</strong> Compared four linear models predicting days of poor physical health from poor mental health days, exercise, and smoking history. The best model (adjusted R² = 0.148) included an interaction showing exercise weakens the mental-to-physical health link.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual group means from Part 2. The full report shows the ggplot2 charts and the four model comparisons behind them.</div>
+              <h4>Deliverable</h4>
+              <p>Two-part analysis report in R with charts and regression models. Description and findings are shown here; full report available on request through LinkedIn.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+<article class="proj">
         <div class="viz" role="img" aria-label="Charts showing debt consolidation at 5,144 of 10,000 Lending Club loans, and ATM cash flow of 8.7 million dollars withdrawn against 9.4 million deposited across 5 ATMs">
           <h4>Loans by purpose, top purpose</h4>
           <div class="hrow"><span class="hl">Debt consol.</span><div class="htrack"><div class="hfill" style="width:51%"></div></div><span class="hv">5,144</span></div>
@@ -384,7 +484,7 @@
         </div>
       </article>
 
-      <article class="proj">
+<article class="proj">
         <div class="viz" role="img" aria-label="Bar chart of estimated revenue by gaming platform: Mobile Games 538.3 billion dollars, Console Games 334.6 billion dollars, PC Games 317.8 billion dollars">
           <h4>Estimated revenue by platform</h4>
           <div class="hrow"><span class="hl">Mobile Games</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">$538.3B</span></div>
@@ -425,106 +525,6 @@
               <div class="try-box"><strong>What to try in the live demo</strong> Hover over each bar on Tableau Public to see the full estimated revenue figure for Mobile, Console, and PC Games.</div>
               <h4>Deliverable</h4>
               <p>Tableau bar chart dashboard. Live demo linked above on Tableau Public.</p>
-            </div>
-          </details>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="viz" role="img" aria-label="Bar chart of mean days of poor physical health in the past 30 days: people who did not exercise averaged 7.3 days compared with 2.7 days for people who exercised; people with a smoking history averaged 5.0 days compared with 3.0 days for people without">
-          <h4>Mean days physical health not good, past 30 days</h4>
-          <div class="hrow"><span class="hl">No exercise</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">7.3 days</span></div>
-          <div class="hrow"><span class="hl">Exercised</span><div class="htrack"><div class="hfill" style="width:37%"></div></div><span class="hv">2.7 days</span></div>
-          <h4 style="margin-top:8px">By smoking history</h4>
-          <div class="hrow"><span class="hl">Smoked 100+</span><div class="htrack"><div class="hfill c" style="width:68%"></div></div><span class="hv">5.0 days</span></div>
-          <div class="hrow"><span class="hl">Never</span><div class="htrack"><div class="hfill c" style="width:41%"></div></div><span class="hv">3.0 days</span></div>
-          <p class="vnote">Poor mental health days and poor physical health days moved together, with a correlation of r = 0.31 across 399,659 respondents.</p>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="tag gold">R</span><span class="tag">tidyverse + ggplot2</span><span class="tag">Regression modeling</span></div>
-          <h3>CDC BRFSS 2021 Health Analysis in R</h3>
-          <p>A two-part project in R analyzing CDC Behavioral Risk Factor Surveillance System 2021 survey data with tidyverse and ggplot2. Part 1 examined fruit intake, time since last routine checkup, and self-rated general health. Part 2 modeled days of poor physical health from days of poor mental health, exercise in the past 30 days, and lifetime smoking history.</p>
-          <div class="kpis">
-            <div class="kpi"><b>420,720</b><span>Rows after cleaning, Part 1</span></div>
-            <div class="kpi"><b>399,659</b><span>Rows retained, Part 2 (91.1%)</span></div>
-            <div class="kpi"><b>r = 0.31</b><span>Mental vs. physical health days</span></div>
-            <div class="kpi"><b>0.148</b><span>Best model adjusted R²</span></div>
-          </div>
-          <ul>
-            <li>Cleaned and recoded the survey data in R, converting fruit intake to servings per day, recoding “None” responses to 0 days, removing refused and don’t-know responses, and imputing the median for missing values</li>
-            <li>Built multiple and logistic regression models for general health in Part 1, and compared four linear models in Part 2; the best model included an interaction showing exercise weakens the link between poor mental health days and poor physical health days</li>
-            <li>People who did not exercise averaged 7.3 days of poor physical health compared with 2.7 days for people who exercised, and a smoking history was associated with about 2 more poor-health days on average</li>
-          </ul>
-          <details class="doc">
-            <summary>How it was built — tools &amp; steps</summary>
-            <div class="doc-body">
-              <h4>Tools used</h4>
-              <div class="tool-chips"><span>R</span><span>tidyverse</span><span>ggplot2</span><span>Multiple Regression</span><span>Logistic Regression</span></div>
-              <h4>Data</h4>
-              <p>CDC Behavioral Risk Factor Surveillance System (BRFSS) 2021 survey. Part 1: 420,720 rows after cleaning. Part 2: 399,659 rows retained (91.1%).</p>
-              <h4>Build steps</h4>
-              <ol>
-                <li><strong>Part 1, cleaning:</strong> Imported the BRFSS data in R, converted fruit intake to servings per day, and recoded checkup timing and general health for analysis.</li>
-                <li><strong>Part 1, modeling:</strong> Explored fruit intake, time since last routine checkup, and self-rated general health, then built multiple and logistic regression models for general health.</li>
-                <li><strong>Part 2, cleaning:</strong> Recoded “None” to 0 days, removed refused and don't-know responses, and imputed the median for missing values.</li>
-                <li><strong>Part 2, visualization:</strong> Charted group means with ggplot2, including exercise (7.3 vs. 2.7 poor-health days) and smoking history (5.0 vs. 3.0 days), and checked the mental / physical health correlation (r = 0.31).</li>
-                <li><strong>Part 2, modeling:</strong> Compared four linear models predicting days of poor physical health from poor mental health days, exercise, and smoking history. The best model (adjusted R² = 0.148) included an interaction showing exercise weakens the mental-to-physical health link.</li>
-              </ol>
-              <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual group means from Part 2. The full report shows the ggplot2 charts and the four model comparisons behind them.</div>
-              <h4>Deliverable</h4>
-              <p>Two-part analysis report in R with charts and regression models. Description and findings are shown here; full report available on request through LinkedIn.</p>
-            </div>
-          </details>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="viz" role="img" aria-label="Charts showing scheduled dose outcomes for 1,000 doses: 78.3 percent on time, 15.3 percent delayed, and 6.4 percent missed; and inventory alerts for 24 drugs: 5 low stock and 9 expiring in 30 days">
-          <h4>Scheduled dose outcomes, 1,000 doses</h4>
-          <div class="hrow"><span class="hl">On time</span><div class="htrack"><div class="hfill" style="width:78%"></div></div><span class="hv">78.3%</span></div>
-          <div class="hrow"><span class="hl">Delayed</span><div class="htrack"><div class="hfill c" style="width:15%"></div></div><span class="hv">15.3%</span></div>
-          <div class="hrow"><span class="hl">Missed</span><div class="htrack"><div class="hfill c" style="width:6%"></div></div><span class="hv">6.4%</span></div>
-          <h4 style="margin-top:8px">Inventory alerts, 24 drugs</h4>
-          <div class="hrow"><span class="hl">Low stock</span><div class="htrack"><div class="hfill" style="width:56%"></div></div><span class="hv">5</span></div>
-          <div class="hrow"><span class="hl">Expiring</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">9</span></div>
-          <p class="vnote">Disposal cost totaled $11,186.05 across 180 disposal records, with expired stock as the top reason.</p>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">4 dashboards</span><span class="tag">13 worksheets</span><span class="tag gold">Live demo</span></div>
-          <h3>Hospital Medication Inventory and Patient Safety Dashboard</h3>
-          <p>Built in Tableau from synthetic hospital medication inventory data, January to June 2026, covering 1,000 scheduled doses and 24 drugs across 4 units. The workbook brings inventory, administration, and disposal together in 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, built from 13 worksheets.</p>
-          <div class="kpis">
-            <div class="kpi"><b>$17,034.35</b><span>Total inventory value</span></div>
-            <div class="kpi"><b>5</b><span>Low stock count</span></div>
-            <div class="kpi"><b>9</b><span>Items expiring in 30 days</span></div>
-            <div class="kpi"><b>6.4%</b><span>Missed dose rate</span></div>
-            <div class="kpi"><b>$11,186.05</b><span>Disposal cost</span></div>
-          </div>
-          <ul>
-            <li>Overview KPIs show $17,034.35 in total inventory value, with 5 drugs at low stock and 9 items expiring in 30 days as of July 1, 2026</li>
-            <li>Of 1,000 scheduled doses, 78.3% were on time, 15.3% were delayed, and 6.4% were missed</li>
-            <li>Disposal totaled $11,186.05 across 180 records, with expired stock the top reason at 73 records, followed by partial dose waste at 41</li>
-          </ul>
-          <a class="demo-link" href="https://public.tableau.com/app/profile/adewunmi.akinsanya/viz/Hospital_Medication_Inventory_and_Patient_Safety_Dashboard/StockonHandbyUnitandDrug" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
-          <details class="doc">
-            <summary>How it was built — tools &amp; steps</summary>
-            <div class="doc-body">
-              <h4>Tools used</h4>
-              <div class="tool-chips"><span>Tableau</span><span>4 Dashboards</span><span>13 Worksheets</span><span>3 Datasets</span></div>
-              <h4>Data</h4>
-              <p>Synthetic hospital medication data, January to June 2026: inventory for 24 drugs across 4 units, 1,000 scheduled doses, and 180 disposal records, joined on Drug Name.</p>
-              <h4>Build steps</h4>
-              <ol>
-                <li>Connected the three datasets in Tableau, inventory, administration, and disposal, and checked totals before charting, including total inventory value of $17,034.35.</li>
-                <li>Built the Overview dashboard with the headline KPIs: total inventory value, low stock count (5), items expiring in 30 days (9), and missed dose rate (6.4%).</li>
-                <li>Built Stock and Expiry, including Stock on Hand by Unit and Drug, so low stock and items nearing expiry can be spotted by unit.</li>
-                <li>Built Cost and Waste, including disposal cost by drug, covering $11,186.05 across 180 disposal records.</li>
-                <li>Built Patient Safety from the dose administration data, showing on time (78.3%), delayed (15.3%), and missed (6.4%) doses.</li>
-                <li>Formatted all 13 worksheets consistently and assembled them into the 4 dashboards, then published the workbook to Tableau Public.</li>
-              </ol>
-              <div class="try-box"><strong>What to try in the live demo</strong> Move between the 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, and start with Stock on Hand by Unit and Drug to see stock levels by unit.</div>
-              <h4>Deliverable</h4>
-              <p>Tableau workbook with 4 dashboards and 13 worksheets. Live demo linked above on Tableau Public.</p>
             </div>
           </details>
         </div>
