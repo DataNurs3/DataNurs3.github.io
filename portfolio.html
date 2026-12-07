@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Adewunmi Akinsanya — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#e8eef7; --surface:#ffffff; --surface2:#eff4fb;
+    --ink:#0f2340; --muted:#435a75; --line:#cbd8ec;
+    --teal:#1a5fb4; --teal2:#0f2f5a; --copper:#2f7fc1; --copper-bg:#e0ecfb;
+    --chip:#e2ebf8;
+    --shadow:0 10px 30px rgba(15,47,90,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1628; --bg2:#0e1e38; --surface:#12233d; --surface2:#162a4a;
+      --ink:#e6eefb; --muted:#a9bedd; --line:#233a5e;
+      --teal:#6aa8e8; --teal2:#93c2f2; --copper:#8abcf0; --copper-bg:#1a3358;
+      --chip:#1c3153;
+      --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+  a{color:var(--teal)}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Hero */
+  .hero{background:var(--teal2);color:#fff;padding:44px 0 36px}
+  @media (prefers-color-scheme: dark){.hero{background:#0a2242}}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:start}
+  @media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#a8cdf5;margin:0 0 10px}
+  h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(36px,6vw,54px);line-height:1.02;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+  .name-row{display:flex;align-items:center;gap:16px;margin:0 0 10px}
+  .name-row h1{margin:0}
+  @media(max-width:480px){.name-row{gap:12px}}
+  .hero-title{font-size:clamp(18px,2.6vw,22px);font-weight:600;margin:0 0 14px;color:#cfe3f8}
+  .hero p.lede{color:#ddeafb;margin:0 0 20px;max-width:56ch;font-size:16.5px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;border:1px solid transparent}
+  .btn-primary{background:#fff;color:#0f2f5a}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px}
+  .hero-card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;color:#a8cdf5}
+  .hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+  .hero-card li{display:flex;gap:10px;align-items:flex-start}
+  .dot{width:8px;height:8px;border-radius:50%;background:#7fb3ec;flex:none;margin-top:8px}
+  /* Nav strip */
+  .strip{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+  .strip-inner{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+  .strip a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .strip a:hover{background:var(--chip)}
+  /* Sections */
+  section{padding:36px 0 8px}
+  h2.sec{font-family:"Newsreader",Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 8px}
+  .sec-intro{color:var(--muted);max-width:68ch;margin:0 0 20px}
+  .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.focus-grid{grid-template-columns:1fr}}
+  .focus{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .focus h3{margin:0 0 6px;font-size:17px}
+  .focus p{margin:0;color:var(--muted);font-size:14.5px}
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:760px){.skills{grid-template-columns:1fr}}
+  .skill-group{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+  .skill-group h3{margin:0 0 10px;font-size:15px;letter-spacing:.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--chip);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600}
+  .chip.hot{background:var(--copper-bg);color:var(--copper)}
+  /* Projects */
+  .projects{display:grid;grid-template-columns:1fr;gap:18px}
+  .proj{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);display:grid;grid-template-columns:360px 1fr}
+  @media(max-width:820px){.proj{grid-template-columns:1fr}}
+  .viz{padding:18px;background:linear-gradient(180deg,var(--surface2),var(--bg2));border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:10px}
+  @media(max-width:820px){.viz{border-right:none;border-bottom:1px solid var(--line)}}
+  .viz h4{margin:0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .hrow{display:grid;grid-template-columns:84px 1fr 56px;align-items:center;gap:10px;font-size:13px}
+  .hrow .hl{font-weight:600;color:var(--ink)}
+  .htrack{background:var(--chip);border-radius:6px;height:15px;overflow:hidden}
+  .hfill{height:100%;background:var(--teal);border-radius:6px}
+  .hfill.c{background:var(--copper)}
+  .hrow .hv{font-weight:700;text-align:right;color:var(--ink)}
+  .viz .vnote{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.35}
+  .fbox small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+  .farrow{color:var(--teal);font-weight:700;font-size:16px}
+  .fbox.result{background:var(--copper-bg);border-color:var(--copper);color:var(--ink)}
+  .proj-body{padding:20px}
+  .proj-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--chip);padding:5px 9px;border-radius:999px}
+  .tag.gold{background:var(--copper-bg);color:var(--copper)}
+  .proj h3{margin:0 0 6px;font-size:21px;line-height:1.3}
+  .proj p{margin:0;color:var(--muted);font-size:14.5px}
+  .proj ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+  .kpis{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+  .kpi{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 13px}
+  .kpi b{display:block;font-size:16.5px;line-height:1.25;color:var(--ink)}
+  .kpi span{font-size:12px;color:var(--muted);font-weight:600}
+  .demo-link{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 18px;margin-top:16px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none}
+  .demo-link:hover{background:var(--teal2);color:#fff}
+  /* Project documentation / demo */
+  .demo-bar{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+  .demo-bar h3{margin:0 0 6px;font-size:16px}
+  .demo-bar p{margin:0;color:var(--muted);font-size:14.5px}
+  .demo-bar p + p{margin-top:8px}
+  .doc{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);overflow:hidden}
+  .doc summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:700;font-size:14.5px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .doc summary::-webkit-details-marker{display:none}
+  .doc summary::after{content:"＋";color:var(--teal);font-size:18px;line-height:1;flex:none}
+  .doc[open] summary::after{content:"−"}
+  .doc summary:hover{background:var(--chip)}
+  .doc-body{border-top:1px solid var(--line);padding:14px 16px 16px;background:var(--surface)}
+  .doc-body h4{margin:14px 0 6px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .doc-body h4:first-child{margin-top:0}
+  .doc-body p,.doc-body li{font-size:14px;color:var(--muted)}
+  .doc-body p{margin:0}
+  .doc-body ol,.doc-body ul.doc-list{margin:6px 0 0;padding-left:20px}
+  .doc-body li{margin:4px 0}
+  .tool-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tool-chips span{background:var(--chip);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .try-box{margin-top:12px;background:var(--copper-bg);border-radius:10px;padding:11px 13px;font-size:13.5px;color:var(--ink)}
+  .try-box strong{display:block;margin-bottom:2px}
+  /* Timeline */
+  .timeline{border-left:3px solid var(--line);margin-left:6px;padding-left:22px;display:grid;gap:22px}
+  .job{position:relative}
+  .job::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+  .job h3{margin:0;font-size:17px}
+  .job .where{font-weight:700;color:var(--teal);font-size:14px}
+  .job p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:68ch}
+  /* Education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.edu-grid{grid-template-columns:1fr}}
+  .edu{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface2)}
+  .edu h3{margin:0 0 4px;font-size:16px}
+  .edu p{margin:0;color:var(--muted);font-size:14.5px}
+  .license-line{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-weight:600;font-size:14.5px;background:var(--surface)}
+  /* Footer */
+  footer{margin-top:36px;background:var(--bg2);border-top:1px solid var(--line);padding:28px 0 36px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  footer p{margin:0;color:var(--muted);font-size:14.5px;max-width:52ch}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Portfolio · Lewisville, Texas</p>
+      <div class="name-row">
+        <h1>Adewunmi F. Akinsanya</h1>
+      </div>
+      <p class="hero-title">Cloud Solutions &amp; Data Engineering | Registered Nurse</p>
+      <p class="lede">I build Tableau and Power BI dashboards that help teams understand performance, spot trends, and decide what to investigate next. My projects span sales, finance, and healthcare. I’m a registered nurse pursuing an MBA in Organizational Leadership with a minor in Project Management, and an MS in Data Science at Eastern University.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/adewunmi-a-b8b508146" target="_blank" rel="noopener">View LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="#projects">See projects</a>
+        <a class="btn btn-ghost" href="#experience">See experience</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="At a glance">
+      <h2>At a glance</h2>
+      <ul>
+        <li><span class="dot"></span><span><strong>Current role:</strong> Team Lead, Nurse Navigator at Global Medical Response (GMR)</span></li>
+        <li><span class="dot"></span><span><strong>Education:</strong> MBA in Organizational Leadership (minor in Project Management) and MS in Data Science, graduating May 2027</span></li>
+        <li><span class="dot"></span><span><strong>Core tools:</strong> Tableau, Power BI, SQL, Python, Pandas and R</span></li>
+        <li><span class="dot"></span><span><strong>Clinical base:</strong> 4 years as a nurse across critical care, ortho trauma, home health, float pool and care coordination</span></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<nav class="strip" aria-label="Page sections">
+  <div class="wrap strip-inner">
+    <a href="#about">About</a>
+    <a href="#focus">Focus</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2 class="sec">About</h2>
+    <p class="sec-intro">I am a Team Lead, Nurse Navigator at Global Medical Response, completing an MBA in Organizational Leadership (minor in Project Management) and an MS in Data Science at Eastern University, graduating May 2027. I work with clinical and operational data every day in triage and queue management, so I understand how that data is captured, where it breaks down, and what decision makers need from it. I build dashboards and reports in Tableau and Power BI, and I query, clean, and prepare data with SQL, Python, Pandas, and R. My strength is visualization: clear, well labeled dashboards that hold up for both technical and nontechnical audiences.</p>
+  </section>
+
+  <section id="focus">
+    <h2 class="sec">Where I fit best</h2>
+    <p class="sec-intro">These are the roles I am targeting as I move from nursing into analytics full time.</p>
+    <div class="focus-grid">
+      <article class="focus">
+        <h3>Cloud Solutions</h3>
+        <p>Interested in cloud based data and analytics work, with hands on familiarity with AWS and data warehousing and ETL concepts. AWS Certified Cloud Practitioner is the next certification planned, with AWS Solutions Architect as a longer term goal.</p>
+      </article>
+      <article class="focus">
+        <h3>Data Engineer</h3>
+        <p>Building and managing data pipelines on AWS, moving data from source to storage to analytics with tools like S3, Glue, Athena and Redshift. Focused on clean, reliable ETL and data store management, with AWS Certified Data Engineer Associate as the next certification after Cloud Practitioner.</p>
+      </article>
+      <article class="focus">
+        <h3>Tableau Developer</h3>
+        <p>Creating interactive Tableau dashboards with filters, parameters and drill downs that let users explore the data on their own.</p>
+      </article>
+      <article class="focus">
+        <h3>Healthcare Data Analyst</h3>
+        <p>Working with clinical, quality and operational data, checking it against source documentation and flagging anomalies for review.</p>
+      </article>
+      <article class="focus">
+        <h3>Data Visualization Specialist</h3>
+        <p>Designing clean, readable visuals in Tableau and Power BI, with careful attention to layout, labeling and what the viewer needs to do next.</p>
+      </article>
+      <article class="focus">
+        <h3>Clinical Informatics Analyst</h3>
+        <p>Bridging clinical workflow and systems, drawing on hands on work in Epic, Cerner and Meditech and experience guiding staff through new tools.</p>
+      </article>
+      <article class="focus">
+        <h3>Healthcare Project Coordination</h3>
+        <p>Standing up workflows when new programs go live, training staff and coordinating handoffs, supported by graduate study in project management.</p>
+      </article>
+      <article class="focus">
+        <h3>Project Manager</h3>
+        <p>Planning and delivering projects end to end, from scope, timelines and budgets to stakeholder communication and risk. Backed by an MBA minor in Project Management and hands on experience leading workflow go-lives, training staff and coordinating handoffs across teams.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="sec">Skills</h2>
+    <p class="sec-intro">Tools and methods from graduate coursework and clinical quality and operations work.</p>
+    <div class="skills">
+      <div class="skill-group">
+        <h3>Visualization and BI</h3>
+        <div class="chips">
+          <span class="chip hot">Tableau</span>
+          <span class="chip hot">Power BI</span>
+          <span class="chip">Dashboard design</span>
+          <span class="chip">Reporting for nontechnical audiences</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data and programming</h3>
+        <div class="chips">
+          <span class="chip hot">SQL</span>
+          <span class="chip">SQL window functions</span>
+          <span class="chip hot">Python</span>
+          <span class="chip">Pandas</span>
+          <span class="chip hot">R</span>
+          <span class="chip">tidyverse · ggplot2</span>
+          <span class="chip">Regression modeling</span>
+          <span class="chip">Machine learning coursework</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Healthcare systems and data</h3>
+        <div class="chips">
+          <span class="chip">Epic</span>
+          <span class="chip">Cerner</span>
+          <span class="chip">Meditech</span>
+          <span class="chip">Data validation and quality review</span>
+          <span class="chip">Clinical documentation review</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Platform and delivery</h3>
+        <div class="chips">
+          <span class="chip">AWS familiarity</span>
+          <span class="chip">Data warehousing and ETL concepts</span>
+          <span class="chip">Workflow documentation</span>
+          <span class="chip">Staff training and guidance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="sec">Projects</h2>
+    <p class="sec-intro">My projects from graduate coursework and portfolio builds. Four were built in Tableau, including a healthcare dashboard on synthetic hospital data; one is a statistical analysis in R using CDC survey data; and one is a Power BI dashboard on AMR response times. Every figure below is from the project data itself.</p>
+    <div class="demo-bar">
+      <h3>How to explore these projects</h3>
+      <p><strong>Preview on the left of each card</strong> is a visual snapshot built from that project's real data, so you can see the key result without opening a file. <strong>Open “How it was built” on each card</strong> for the full documentation: tools used, data source, step-by-step build, and what the interactive controls do in the live version.</p>
+      <p>The Regional Sales Analysis, the Lending Club and ATM Cash Flow Analysis, the Revenue by Platform dashboard, and the Hospital Medication Inventory and Patient Safety Dashboard below link to their live interactive versions on Tableau Public, so you can try their filters and controls yourself. The AMR Response Times Dashboard is a Power BI project, with its interactive version in Power BI Service. The full R report is available on request through LinkedIn.</p>
+    </div>
+    <div class="projects" id="projectGrid">
+
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Bar chart of revenue by region: West 29.1 million dollars, South 26.4 million, Midwest 17.5 million, Northeast 9.6 million">
+          <h4>Revenue by region</h4>
+          <div class="hrow"><span class="hl">West</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">$29.1M</span></div>
+          <div class="hrow"><span class="hl">South</span><div class="htrack"><div class="hfill" style="width:91%"></div></div><span class="hv">$26.4M</span></div>
+          <div class="hrow"><span class="hl">Midwest</span><div class="htrack"><div class="hfill c" style="width:60%"></div></div><span class="hv">$17.5M</span></div>
+          <div class="hrow"><span class="hl">Northeast</span><div class="htrack"><div class="hfill c" style="width:33%"></div></div><span class="hv">$9.6M</span></div>
+          <p class="vnote">California alone accounts for $17.3M of the West total, followed by Texas at $8.3M and Illinois at $6.5M.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">Dashboard + 10-slide story</span><span class="tag gold">Live demo</span></div>
+          <h3>Regional Sales Analysis</h3>
+          <p>Analyzed 7,983 sales orders from June 2018 to December 2020 and built a six-chart Tableau dashboard with a Region filter that updates every view, a Top N Categories parameter control, a reference line and a trend line, plus a 10-slide story that walks through the findings.</p>
+          <div class="kpis">
+            <div class="kpi"><b>7,983</b><span>Orders, 2018 to 2020</span></div>
+            <div class="kpi"><b>$82.6M</b><span>Total revenue</span></div>
+            <div class="kpi"><b>$30.9M</b><span>Gross profit</span></div>
+            <div class="kpi"><b>37.3%</b><span>Profit margin</span></div>
+          </div>
+          <ul>
+            <li>The West led all regions at $29.1M, and In-Store was the top channel at $34.0M, ahead of Online at $24.6M</li>
+            <li>Delivery averaged 20.7 days and was flat across regions (20.5 to 20.9 days), pointing to a system-wide issue rather than a regional one</li>
+            <li>No order lost money, and category margins stayed tight at 34.4% to 40.3%, so profit was driven by volume</li>
+          </ul>
+          <a class="demo-link" href="https://public.tableau.com/views/DTSC600_FinalProject_AdewunmiAkinsanya/StoreProfitbyLocation-AdewunmiAkinsanya?:language=en-US&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Tableau</span><span>Tableau Dashboard</span><span>Tableau Story</span><span>Filters &amp; Parameters</span></div>
+              <h4>Data</h4>
+              <p>7,983 sales orders, June 2018 to December 2020, with region, state, channel, category, revenue, profit, and delivery time.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Connected and checked the orders data in Tableau, validating totals for revenue ($82.6M) and gross profit ($30.9M).</li>
+                <li>Built six charts covering revenue by region and state, channel, category, and delivery time.</li>
+                <li>Added a Region filter set to update every view on the dashboard at once.</li>
+                <li>Added a Top N Categories parameter so a viewer can change how many top categories are shown.</li>
+                <li>Added a reference line for comparison and a trend line to show change over time.</li>
+                <li>Assembled the six charts into one dashboard, then built a 10-slide Tableau Story that walks through the findings in order.</li>
+              </ol>
+              <div class="try-box"><strong>What to try in the live demo</strong> Change the Region filter and watch all six charts update together, then change the Top N control to expand or narrow the category view.</div>
+              <h4>Deliverable</h4>
+              <p>Interactive Tableau dashboard (6 charts) + 10-slide story. Live demo linked above on Tableau Public; full workbook also available on request through LinkedIn.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing scheduled dose outcomes for 1,000 doses: 78.3 percent on time, 15.3 percent delayed, and 6.4 percent missed; and inventory alerts for 24 drugs: 5 low stock and 9 expiring in 30 days">
+          <h4>Scheduled dose outcomes, 1,000 doses</h4>
+          <div class="hrow"><span class="hl">On time</span><div class="htrack"><div class="hfill" style="width:78%"></div></div><span class="hv">78.3%</span></div>
+          <div class="hrow"><span class="hl">Delayed</span><div class="htrack"><div class="hfill c" style="width:15%"></div></div><span class="hv">15.3%</span></div>
+          <div class="hrow"><span class="hl">Missed</span><div class="htrack"><div class="hfill c" style="width:6%"></div></div><span class="hv">6.4%</span></div>
+          <h4 style="margin-top:8px">Inventory alerts, 24 drugs</h4>
+          <div class="hrow"><span class="hl">Low stock</span><div class="htrack"><div class="hfill" style="width:56%"></div></div><span class="hv">5</span></div>
+          <div class="hrow"><span class="hl">Expiring</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">9</span></div>
+          <p class="vnote">Disposal cost totaled $11,186.05 across 180 disposal records, with expired stock as the top reason.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">4 dashboards</span><span class="tag">13 worksheets</span><span class="tag gold">Live demo</span></div>
+          <h3>Hospital Medication Inventory and Patient Safety Dashboard</h3>
+          <p>Built in Tableau from synthetic hospital medication inventory data, January to June 2026, covering 1,000 scheduled doses and 24 drugs across 4 units. The workbook brings inventory, administration, and disposal together in 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, built from 13 worksheets.</p>
+          <div class="kpis">
+            <div class="kpi"><b>$17,034.35</b><span>Total inventory value</span></div>
+            <div class="kpi"><b>5</b><span>Low stock count</span></div>
+            <div class="kpi"><b>9</b><span>Items expiring in 30 days</span></div>
+            <div class="kpi"><b>6.4%</b><span>Missed dose rate</span></div>
+            <div class="kpi"><b>$11,186.05</b><span>Disposal cost</span></div>
+          </div>
+          <ul>
+            <li>Overview KPIs show $17,034.35 in total inventory value, with 5 drugs at low stock and 9 items expiring in 30 days as of July 1, 2026</li>
+            <li>Of 1,000 scheduled doses, 78.3% were on time, 15.3% were delayed, and 6.4% were missed</li>
+            <li>Disposal totaled $11,186.05 across 180 records, with expired stock the top reason at 73 records, followed by partial dose waste at 41</li>
+          </ul>
+          <a class="demo-link" href="https://public.tableau.com/app/profile/adewunmi.akinsanya/viz/Hospital_Medication_Inventory_and_Patient_Safety_Dashboard/StockonHandbyUnitandDrug" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Tableau</span><span>4 Dashboards</span><span>13 Worksheets</span><span>3 Datasets</span></div>
+              <h4>Data</h4>
+              <p>Synthetic hospital medication data, January to June 2026: inventory for 24 drugs across 4 units, 1,000 scheduled doses, and 180 disposal records, joined on Drug Name.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Connected the three datasets in Tableau, inventory, administration, and disposal, and checked totals before charting, including total inventory value of $17,034.35.</li>
+                <li>Built the Overview dashboard with the headline KPIs: total inventory value, low stock count (5), items expiring in 30 days (9), and missed dose rate (6.4%).</li>
+                <li>Built Stock and Expiry, including Stock on Hand by Unit and Drug, so low stock and items nearing expiry can be spotted by unit.</li>
+                <li>Built Cost and Waste, including disposal cost by drug, covering $11,186.05 across 180 disposal records.</li>
+                <li>Built Patient Safety from the dose administration data, showing on time (78.3%), delayed (15.3%), and missed (6.4%) doses.</li>
+                <li>Formatted all 13 worksheets consistently and assembled them into the 4 dashboards, then published the workbook to Tableau Public.</li>
+              </ol>
+              <div class="try-box"><strong>What to try in the live demo</strong> Move between the 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, and start with Stock on Hand by Unit and Drug to see stock levels by unit.</div>
+              <h4>Deliverable</h4>
+              <p>Tableau workbook with 4 dashboards and 13 worksheets. Live demo linked above on Tableau Public.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Bar chart of mean days of poor physical health in the past 30 days: people who did not exercise averaged 7.3 days compared with 2.7 days for people who exercised; people with a smoking history averaged 5.0 days compared with 3.0 days for people without">
+          <h4>Mean days physical health not good, past 30 days</h4>
+          <div class="hrow"><span class="hl">No exercise</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">7.3 days</span></div>
+          <div class="hrow"><span class="hl">Exercised</span><div class="htrack"><div class="hfill" style="width:37%"></div></div><span class="hv">2.7 days</span></div>
+          <h4 style="margin-top:8px">By smoking history</h4>
+          <div class="hrow"><span class="hl">Smoked 100+</span><div class="htrack"><div class="hfill c" style="width:68%"></div></div><span class="hv">5.0 days</span></div>
+          <div class="hrow"><span class="hl">Never</span><div class="htrack"><div class="hfill c" style="width:41%"></div></div><span class="hv">3.0 days</span></div>
+          <p class="vnote">Poor mental health days and poor physical health days moved together, with a correlation of r = 0.31 across 399,659 respondents.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">R</span><span class="tag">tidyverse + ggplot2</span><span class="tag">Regression modeling</span></div>
+          <h3>CDC BRFSS 2021 Health Analysis in R</h3>
+          <p>A two-part project in R analyzing CDC Behavioral Risk Factor Surveillance System 2021 survey data with tidyverse and ggplot2. Part 1 examined fruit intake, time since last routine checkup, and self-rated general health. Part 2 modeled days of poor physical health from days of poor mental health, exercise in the past 30 days, and lifetime smoking history.</p>
+          <div class="kpis">
+            <div class="kpi"><b>420,720</b><span>Rows after cleaning, Part 1</span></div>
+            <div class="kpi"><b>399,659</b><span>Rows retained, Part 2 (91.1%)</span></div>
+            <div class="kpi"><b>r = 0.31</b><span>Mental vs. physical health days</span></div>
+            <div class="kpi"><b>0.148</b><span>Best model adjusted R²</span></div>
+          </div>
+          <ul>
+            <li>Cleaned and recoded the survey data in R, converting fruit intake to servings per day, recoding “None” responses to 0 days, removing refused and don’t-know responses, and imputing the median for missing values</li>
+            <li>Built multiple and logistic regression models for general health in Part 1, and compared four linear models in Part 2; the best model included an interaction showing exercise weakens the link between poor mental health days and poor physical health days</li>
+            <li>People who did not exercise averaged 7.3 days of poor physical health compared with 2.7 days for people who exercised, and a smoking history was associated with about 2 more poor-health days on average</li>
+          </ul>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>R</span><span>tidyverse</span><span>ggplot2</span><span>Multiple Regression</span><span>Logistic Regression</span></div>
+              <h4>Data</h4>
+              <p>CDC Behavioral Risk Factor Surveillance System (BRFSS) 2021 survey. Part 1: 420,720 rows after cleaning. Part 2: 399,659 rows retained (91.1%).</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li><strong>Part 1, cleaning:</strong> Imported the BRFSS data in R, converted fruit intake to servings per day, and recoded checkup timing and general health for analysis.</li>
+                <li><strong>Part 1, modeling:</strong> Explored fruit intake, time since last routine checkup, and self-rated general health, then built multiple and logistic regression models for general health.</li>
+                <li><strong>Part 2, cleaning:</strong> Recoded “None” to 0 days, removed refused and don't-know responses, and imputed the median for missing values.</li>
+                <li><strong>Part 2, visualization:</strong> Charted group means with ggplot2, including exercise (7.3 vs. 2.7 poor-health days) and smoking history (5.0 vs. 3.0 days), and checked the mental / physical health correlation (r = 0.31).</li>
+                <li><strong>Part 2, modeling:</strong> Compared four linear models predicting days of poor physical health from poor mental health days, exercise, and smoking history. The best model (adjusted R² = 0.148) included an interaction showing exercise weakens the mental-to-physical health link.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual group means from Part 2. The full report shows the ggplot2 charts and the four model comparisons behind them.</div>
+              <h4>Deliverable</h4>
+              <p>Two-part analysis report in R with charts and regression models. Description and findings are shown here; full report available on request through LinkedIn.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing debt consolidation at 5,144 of 10,000 Lending Club loans, and ATM cash flow of 8.7 million dollars withdrawn against 9.4 million deposited across 5 ATMs">
+          <h4>Loans by purpose, top purpose</h4>
+          <div class="hrow"><span class="hl">Debt consol.</span><div class="htrack"><div class="hfill" style="width:51%"></div></div><span class="hv">5,144</span></div>
+          <div class="hrow"><span class="hl">All other</span><div class="htrack"><div class="hfill c" style="width:49%"></div></div><span class="hv">4,856</span></div>
+          <h4 style="margin-top:8px">ATM cash flow, 5 ATMs</h4>
+          <div class="hrow"><span class="hl">Withdrawn</span><div class="htrack"><div class="hfill" style="width:93%"></div></div><span class="hv">$8.7M</span></div>
+          <div class="hrow"><span class="hl">Deposited</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">$9.4M</span></div>
+          <p class="vnote">Deposits exceeded withdrawals, for a net cash flow of $644,650 across the 5 ATMs in 2021.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">13 worksheets</span><span class="tag">2 datasets</span><span class="tag gold">Live demo</span></div>
+          <h3>Lending Club and ATM Cash Flow Analysis</h3>
+          <p>Built 13 Tableau worksheets across two datasets, loan performance from Lending Club and cash movement across a small ATM network, using reference lines to mark averages so each view could be read against a benchmark.</p>
+          <div class="kpis">
+            <div class="kpi"><b>10,000</b><span>Lending Club loans</span></div>
+            <div class="kpi"><b>$163.6M</b><span>Total loan volume</span></div>
+            <div class="kpi"><b>5</b><span>ATMs analyzed</span></div>
+            <div class="kpi"><b>13</b><span>Worksheets</span></div>
+          </div>
+          <ul>
+            <li>Debt consolidation was the largest loan purpose at 5,144 of 10,000 loans, just over half of all lending, with an average loan of about $16,362</li>
+            <li>ATM activity covered 1,823 records and 204,592 withdrawals across 5 ATMs in 2021</li>
+            <li>Cash flow stayed positive, with $9.4M deposited against $8.7M withdrawn</li>
+          </ul>
+          <a class="demo-link" href="https://public.tableau.com/views/Adewunmi_Akinsanya_Assignment4/TotalWithdrawalsperATMAdewunmiAkinsanya?:language=en-US&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Tableau</span><span>13 Worksheets</span><span>Reference Lines</span><span>2 Datasets</span></div>
+              <h4>Data</h4>
+              <p>Dataset 1: 10,000 Lending Club loans ($163.6M total volume). Dataset 2: ATM activity for 5 ATMs in 2021, 1,823 records and 204,592 withdrawals.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Loaded each dataset separately in Tableau and checked counts and totals before charting.</li>
+                <li>For Lending Club, built views by loan purpose, loan size, and borrower patterns, including the debt consolidation breakdown (5,144 loans).</li>
+                <li>For the ATM network, built views of deposits vs. withdrawals by ATM and over time ($9.4M deposited, $8.7M withdrawn, net +$644,650).</li>
+                <li>Added reference lines to mark the average on each view, so every chart can be read against a benchmark.</li>
+                <li>Formatted all 13 worksheets consistently for labeling, units, and comparison.</li>
+              </ol>
+              <div class="try-box"><strong>What to try in the live demo</strong> Move between the 13 worksheets and use the reference lines to compare each purpose or ATM against its overall average.</div>
+              <h4>Deliverable</h4>
+              <p>13 Tableau worksheets across two workbooks / datasets. Live demo linked above on Tableau Public (Total Withdrawals per ATM view); full files also available on request through LinkedIn.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Bar chart of estimated revenue by gaming platform: Mobile Games 538.3 billion dollars, Console Games 334.6 billion dollars, PC Games 317.8 billion dollars">
+          <h4>Estimated revenue by platform</h4>
+          <div class="hrow"><span class="hl">Mobile Games</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">$538.3B</span></div>
+          <div class="hrow"><span class="hl">Console Games</span><div class="htrack"><div class="hfill c" style="width:62%"></div></div><span class="hv">$334.6B</span></div>
+          <div class="hrow"><span class="hl">PC Games</span><div class="htrack"><div class="hfill c" style="width:59%"></div></div><span class="hv">$317.8B</span></div>
+          <p class="vnote">Mobile Games led by a wide margin, at $538,308,000,000, ahead of Console Games at $334,596,000,000 and PC Games at $317,755,000,000.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">Bar chart</span><span class="tag gold">Live demo</span></div>
+          <h3>Revenue by Platform</h3>
+          <p>A Tableau dashboard titled “Revenue by Platform: Adewunmi Akinsanya,” charting estimated revenue by gaming platform. Mobile, console, and PC games are compared in a single bar chart so the scale of each platform is clear at a glance.</p>
+          <div class="kpis">
+            <div class="kpi"><b>$538.3B</b><span>Mobile Games revenue</span></div>
+            <div class="kpi"><b>$334.6B</b><span>Console Games revenue</span></div>
+            <div class="kpi"><b>$317.8B</b><span>PC Games revenue</span></div>
+            <div class="kpi"><b>$1.19T</b><span>Combined, all 3 platforms</span></div>
+          </div>
+          <ul>
+            <li>Mobile Games was the largest platform at $538,308,000,000, about 45% of the combined total across the three platforms</li>
+            <li>Console Games followed at $334,596,000,000, with PC Games close behind at $317,755,000,000, a gap of only about $16.8B between them</li>
+            <li>Mobile revenue came in roughly 1.6 times the console figure and 1.7 times the PC figure</li>
+          </ul>
+          <a class="demo-link" href="https://public.tableau.com/views/TableauAssignment2_17963301213130/RevenuebyPlatformAdewunmiAkinsanya?:language=en-US&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Tableau</span><span>Bar Chart</span><span>Tableau Workbook</span></div>
+              <h4>Data</h4>
+              <p>Estimated revenue by gaming platform for three platforms: Mobile Games ($538,308,000,000), Console Games ($334,596,000,000), and PC Games ($317,755,000,000).</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Loaded the platform revenue data in Tableau and checked the three values before charting.</li>
+                <li>Built a bar chart with platform on one axis and estimated revenue on the other, sorted from largest to smallest.</li>
+                <li>Formatted the revenue values in billions so the scale of each platform reads clearly.</li>
+                <li>Titled the view “Revenue by Platform: Adewunmi Akinsanya” and published it in the Tableau workbook.</li>
+              </ol>
+              <div class="try-box"><strong>What to try in the live demo</strong> Hover over each bar on Tableau Public to see the full estimated revenue figure for Mobile, Console, and PC Games.</div>
+              <h4>Deliverable</h4>
+              <p>Tableau bar chart dashboard. Live demo linked above on Tableau Public.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing average response time by mode: AMR Ground 11.3 minutes and AMR Flight 29.1 minutes; and on time rates of 71.9 percent overall and 43.9 percent for P1 critical calls">
+          <h4>Avg response time by mode</h4>
+          <div class="hrow"><span class="hl">Ground</span><div class="htrack"><div class="hfill" style="width:39%"></div></div><span class="hv">11.3 min</span></div>
+          <div class="hrow"><span class="hl">Flight</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">29.1 min</span></div>
+          <h4 style="margin-top:8px">On time rate</h4>
+          <div class="hrow"><span class="hl">All calls</span><div class="htrack"><div class="hfill" style="width:72%"></div></div><span class="hv">71.9%</span></div>
+          <div class="hrow"><span class="hl">P1 critical</span><div class="htrack"><div class="hfill c" style="width:44%"></div></div><span class="hv">43.9%</span></div>
+          <p class="vnote">Flight responses averaged 29.1 minutes against 11.3 minutes for ground, and P1 critical calls were on time 43.9% of the time, well below the 71.9% overall rate.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Power BI</span><span class="tag">3 pages</span><span class="tag">27 visuals</span><span class="tag">Power BI Project (.pbip)</span></div>
+          <h3>AMR Response Times Dashboard</h3>
+          <p>Built in Power BI from synthetic AMR response time data, January to June 2026, covering 1,000 calls across AMR Ground and AMR Flight, so it covers both ground ambulance and air transport. The report has 3 pages, Overview, Response Time by Zone and Priority, and Peak Hours and Distance, with 27 visuals, and the model carries measures for Total Calls, Avg Response Time, On Time Calls, On Time Rate, and P1 On Time Rate.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,000</b><span>Total calls</span></div>
+            <div class="kpi"><b>71.9%</b><span>On time rate</span></div>
+            <div class="kpi"><b>12.5 min</b><span>Avg response time</span></div>
+            <div class="kpi"><b>11.3 min</b><span>Ground avg response</span></div>
+            <div class="kpi"><b>29.1 min</b><span>Flight avg response</span></div>
+            <div class="kpi"><b>43.9%</b><span>P1 critical on time rate</span></div>
+          </div>
+          <ul>
+            <li>Across 1,000 calls, the average response time was 12.5 minutes, with 71.9% of calls on time</li>
+            <li>AMR Ground averaged 11.3 minutes per response, while AMR Flight averaged 29.1 minutes</li>
+            <li>P1 critical calls were on time only 43.9% of the time, the weakest performance in the report and the clearest area to investigate</li>
+          </ul>
+          <p style="margin-top:16px;font-size:14px">This is a Power BI project (.pbip), with the interactive version available in Power BI Service.</p>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Power BI</span><span>Power BI Project (.pbip)</span><span>DAX Measures</span><span>3 Report Pages</span></div>
+              <h4>Data</h4>
+              <p>Synthetic AMR response time data, January to June 2026: 1,000 calls across AMR Ground and AMR Flight, covering both ground ambulance and air transport, with response times, zones, priorities, and distances.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Loaded the AMR call data into the Power BI semantic model and checked the call count (1,000) and date range (January to June 2026) before charting.</li>
+                <li>Created the model's measures: Total Calls, Avg Response Time, On Time Calls, On Time Rate, and P1 On Time Rate.</li>
+                <li>Built the Overview page with the headline KPIs: 1,000 total calls, 12.5 minute average response time, and a 71.9% on time rate.</li>
+                <li>Built Response Time by Zone and Priority, comparing ground (11.3 minutes) and flight (29.1 minutes) averages and showing the P1 critical on time rate of 43.9%.</li>
+                <li>Built Peak Hours and Distance to show when calls cluster and how distance relates to response time.</li>
+                <li>Formatted all 27 visuals across the 3 pages consistently and saved the work as a Power BI Project (.pbip), with the report and semantic model kept together as a project.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual averages and on time rates from the model. The full report lets you move between the 3 pages and break response times down by zone, priority, hour, and distance.</div>
+              <h4>Deliverable</h4>
+              <p>Power BI Project (.pbip) with 3 report pages and 27 visuals, built on a semantic model with 5 DAX measures. Interactive version available in Power BI Service.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="sec">Experience</h2>
+    <p class="sec-intro">Four years in clinical roles, with recent work focused on EHR data, data validation, workflow documentation, and operational reporting.</p>
+    <div class="timeline">
+      <div class="job">
+        <h3>Team Lead, Nurse Navigator</h3>
+        <div class="where">Global Medical Response (GMR) · Lewisville, TX</div>
+        <p>Manage triage queue data and work allocation across navigation operations. Validate clinical and operational data against source documentation, identify anomalies and incomplete records, and maintain data quality for downstream reporting. Document workflows, data definitions, and standard operating procedures for technical and nontechnical users. Support go-lives for new city contracts: build navigation workflows, train end users on new processes and systems, and coordinate handoffs across teams.</p>
+      </div>
+      <div class="job">
+        <h3>Charge Nurse and Clinical Roles</h3>
+        <div class="where">North Central Surgical Center · USMD Hospital at Arlington · Baylor Scott &amp; White McKinney</div>
+        <p>Two years in charge nurse roles with accountability for EHR documentation accuracy and completeness to support reporting, audit, and quality review. Tracked outcomes and operational metrics, reviewed records for gaps and inconsistencies, and escalated data and documentation issues for correction.</p>
+      </div>
+      <div class="job">
+        <h3>Registered Nurse, Clinical Background</h3>
+        <div class="where">Baylor Scott &amp; White · Texoma · Rush Float Pool</div>
+        <p>Clinical experience across ortho trauma, critical care, home health, and float pool in Epic, Cerner, and Meditech environments. Performed record validation against source documentation, flagged anomalies for review, and supported a technology rollout by guiding end users on protocols, documentation standards, and new system workflows across multiple units.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="sec">Education and licenses</h2>
+    <div class="edu-grid">
+      <div class="edu">
+        <h3>Eastern University</h3>
+        <p><strong>MBA in Organizational Leadership, minor in Project Management</strong>, and <strong>MS in Data Science</strong>. Graduating May 2027.</p>
+      </div>
+      <div class="edu">
+        <h3>Oak Point University</h3>
+        <p><strong>BSN, Bachelor of Science in Nursing</strong>, Illinois.</p>
+      </div>
+    </div>
+    <div class="license-line">Licenses: Registered Nurse — Texas (Multistate Compact), New York, District of Columbia, Michigan, Oregon, California</div>
+    <p class="note">Certifications pending: AWS Certified Cloud Practitioner and CAPM.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <strong style="font-family:'Newsreader',Georgia,serif;font-size:20px">Adewunmi F. Akinsanya</strong>
+        <p>Team Lead, Nurse Navigator based in Lewisville, TX. Open to remote and Dallas–Fort Worth roles in business intelligence, data visualization and analytics across healthcare, pharmaceutical, cosmetic and other data driven industries.</p>
+      </div>
+      <a class="btn btn-primary" style="background:var(--teal);color:#fff" href="https://www.linkedin.com/in/adewunmi-a-b8b508146" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
