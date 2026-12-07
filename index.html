@@ -278,14 +278,13 @@
 
   <section id="projects">
     <h2 class="sec">Projects</h2>
-    <p class="sec-intro">My projects from graduate coursework and portfolio builds. Four were built in Tableau, including a healthcare dashboard on synthetic hospital data; one is a statistical analysis in R using CDC survey data; and one is a Power BI dashboard on AMR response times. Every figure below is from the project data itself.</p>
+    <p class="sec-intro">Six projects from graduate coursework and portfolio builds. Three were built in Tableau, including a healthcare dashboard on synthetic hospital data; one is a statistical analysis in R using CDC survey data; one is a Power BI dashboard on AMR response times; and one is an AWS data pipeline on that same AMR dataset. The AWS pipeline has no live Tableau or Power BI demo and is documented from the pipeline build. Every figure below is from the project data itself.</p>
     <div class="demo-bar">
       <h3>How to explore these projects</h3>
       <p><strong>Preview on the left of each card</strong> is a visual snapshot built from that project's real data, so you can see the key result without opening a file. <strong>Open “How it was built” on each card</strong> for the full documentation: tools used, data source, step-by-step build, and what the interactive controls do in the live version.</p>
-      <p>The Regional Sales Analysis, the Lending Club and ATM Cash Flow Analysis, the Revenue by Platform dashboard, and the Hospital Medication Inventory and Patient Safety Dashboard below link to their live interactive versions on Tableau Public, so you can try their filters and controls yourself. The AMR Response Times Dashboard is a Power BI project, with its interactive version in Power BI Service. The full R report is available on request through LinkedIn.</p>
+      <p>The Regional Sales Analysis, the Lending Club and ATM Cash Flow Analysis, and the Hospital Medication Inventory and Patient Safety Dashboard below link to their live interactive versions on Tableau Public, so you can try their filters and controls yourself. The AMR Response Times Dashboard is a Power BI project, with its interactive version in Power BI Service. The Ambulance Response Times AWS Pipeline has no live Tableau or Power BI demo; it is documented from the pipeline build on its card. The full R report is available on request through LinkedIn.</p>
     </div>
     <div class="projects" id="projectGrid">
-
       <article class="proj">
         <div class="viz" role="img" aria-label="Bar chart of revenue by region: West 29.1 million dollars, South 26.4 million, Midwest 17.5 million, Northeast 9.6 million">
           <h4>Revenue by region</h4>
@@ -480,51 +479,7 @@
           </details>
         </div>
       </article>
-      <article class="proj">
-        <div class="viz" role="img" aria-label="Bar chart of estimated revenue by gaming platform: Mobile Games 538.3 billion dollars, Console Games 334.6 billion dollars, PC Games 317.8 billion dollars">
-          <h4>Estimated revenue by platform</h4>
-          <div class="hrow"><span class="hl">Mobile Games</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">$538.3B</span></div>
-          <div class="hrow"><span class="hl">Console Games</span><div class="htrack"><div class="hfill c" style="width:62%"></div></div><span class="hv">$334.6B</span></div>
-          <div class="hrow"><span class="hl">PC Games</span><div class="htrack"><div class="hfill c" style="width:59%"></div></div><span class="hv">$317.8B</span></div>
-          <p class="vnote">Mobile Games led by a wide margin, at $538,308,000,000, ahead of Console Games at $334,596,000,000 and PC Games at $317,755,000,000.</p>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">Bar chart</span><span class="tag gold">Live demo</span></div>
-          <h3>Revenue by Platform</h3>
-          <p>A Tableau dashboard titled “Revenue by Platform: Adewunmi Akinsanya,” charting estimated revenue by gaming platform. Mobile, console, and PC games are compared in a single bar chart so the scale of each platform is clear at a glance.</p>
-          <div class="kpis">
-            <div class="kpi"><b>$538.3B</b><span>Mobile Games revenue</span></div>
-            <div class="kpi"><b>$334.6B</b><span>Console Games revenue</span></div>
-            <div class="kpi"><b>$317.8B</b><span>PC Games revenue</span></div>
-            <div class="kpi"><b>$1.19T</b><span>Combined, all 3 platforms</span></div>
-          </div>
-          <ul>
-            <li>Mobile Games was the largest platform at $538,308,000,000, about 45% of the combined total across the three platforms</li>
-            <li>Console Games followed at $334,596,000,000, with PC Games close behind at $317,755,000,000, a gap of only about $16.8B between them</li>
-            <li>Mobile revenue came in roughly 1.6 times the console figure and 1.7 times the PC figure</li>
-          </ul>
-          <a class="demo-link" href="https://public.tableau.com/views/TableauAssignment2_17963301213130/RevenuebyPlatformAdewunmiAkinsanya?:language=en-US&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
-          <details class="doc">
-            <summary>How it was built — tools &amp; steps</summary>
-            <div class="doc-body">
-              <h4>Tools used</h4>
-              <div class="tool-chips"><span>Tableau</span><span>Bar Chart</span><span>Tableau Workbook</span></div>
-              <h4>Data</h4>
-              <p>Estimated revenue by gaming platform for three platforms: Mobile Games ($538,308,000,000), Console Games ($334,596,000,000), and PC Games ($317,755,000,000).</p>
-              <h4>Build steps</h4>
-              <ol>
-                <li>Loaded the platform revenue data in Tableau and checked the three values before charting.</li>
-                <li>Built a bar chart with platform on one axis and estimated revenue on the other, sorted from largest to smallest.</li>
-                <li>Formatted the revenue values in billions so the scale of each platform reads clearly.</li>
-                <li>Titled the view “Revenue by Platform: Adewunmi Akinsanya” and published it in the Tableau workbook.</li>
-              </ol>
-              <div class="try-box"><strong>What to try in the live demo</strong> Hover over each bar on Tableau Public to see the full estimated revenue figure for Mobile, Console, and PC Games.</div>
-              <h4>Deliverable</h4>
-              <p>Tableau bar chart dashboard. Live demo linked above on Tableau Public.</p>
-            </div>
-          </details>
-        </div>
-      </article>
+      
       <article class="proj">
         <div class="viz" role="img" aria-label="Charts showing average response time by mode: AMR Ground 11.3 minutes and AMR Flight 29.1 minutes; and on time rates of 71.9 percent overall and 43.9 percent for P1 critical calls">
           <h4>Avg response time by mode</h4>
@@ -572,6 +527,79 @@
               <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual averages and on time rates from the model. The full report lets you move between the 3 pages and break response times down by zone, priority, hour, and distance.</div>
               <h4>Deliverable</h4>
               <p>Power BI Project (.pbip) with 3 report pages and 27 visuals, built on a semantic model with 5 DAX measures. Interactive version available in Power BI Service.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Pipeline flow from S3 raw CSV through an AWS Glue Spark job to S3 Parquet and Athena SQL, with on time rate by zone: Frisco highest at 77.14 percent across 105 calls and Arlington lowest at 67.82 percent across 87 calls, against 71.90 percent overall">
+          <h4>Pipeline flow</h4>
+          <div class="flow">
+            <div class="fbox">S3<small>Raw CSV</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox">AWS Glue<small>Spark job</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox">S3<small>Parquet</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox">Athena<small>SQL</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox result">Tableau<small>Downstream view</small></div>
+          </div>
+          <h4 style="margin-top:8px">On time rate by zone</h4>
+          <div class="hrow"><span class="hl">Frisco</span><div class="htrack"><div class="hfill" style="width:77%"></div></div><span class="hv">77.14%</span></div>
+          <div class="hrow"><span class="hl">All zones</span><div class="htrack"><div class="hfill" style="width:72%"></div></div><span class="hv">71.90%</span></div>
+          <div class="hrow"><span class="hl">Arlington</span><div class="htrack"><div class="hfill c" style="width:68%"></div></div><span class="hv">67.82%</span></div>
+          <p class="vnote">Frisco had the highest on time rate at 77.14% across 105 calls, and Arlington the lowest at 67.82% across 87 calls. Validation found 0 missing or invalid dates, response times, or on time labels.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">AWS</span><span class="tag">S3 · Glue · Athena</span><span class="tag">Parquet</span><span class="tag">SQL</span></div>
+          <h3>Ambulance Response Times AWS Pipeline</h3>
+          <p>Built an AWS data pipeline on the same 1,000 call AMR dataset used in the Power BI dashboard. The raw CSV lands in S3, an AWS Glue Spark job cleans and standardizes the columns and writes Parquet back to S3, and Amazon Athena queries the curated data with SQL, with Tableau as the downstream visualization layer.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,000</b><span>Total calls</span></div>
+            <div class="kpi"><b>1,000</b><span>Distinct call IDs</span></div>
+            <div class="kpi"><b>12.53 min</b><span>Avg response time</span></div>
+            <div class="kpi"><b>719</b><span>On time calls</span></div>
+            <div class="kpi"><b>71.90%</b><span>On time rate</span></div>
+            <div class="kpi"><b>0</b><span>Missing or invalid fields</span></div>
+          </div>
+          <ul>
+            <li>Validated results matched the dataset: 1,000 total calls and 1,000 distinct call IDs, an average response time of 12.53 minutes, and 719 on time calls for a 71.90% on time rate</li>
+            <li>Data quality checks came back clean, with 0 missing or invalid dates, 0 missing or invalid response times, and 0 missing or invalid on time labels</li>
+            <li>By zone, Frisco had the highest on time rate at 77.14% across 105 calls, and Arlington the lowest at 67.82% across 87 calls</li>
+          </ul>
+          <p style="margin-top:16px;font-size:14px">This pipeline has no live Tableau or Power BI demo. It is documented from the pipeline build, in README.md, glue_job.py, athena_setup.sql, and athena_analysis.sql.</p>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Amazon S3</span><span>AWS Glue</span><span>Spark</span><span>Parquet</span><span>Amazon Athena</span><span>SQL</span><span>Tableau</span></div>
+              <h4>Data</h4>
+              <p>The same 1,000 call AMR ambulance response times dataset used in the Power BI dashboard, covering call dates, response times, on time labels, and zones.</p>
+              <h4>Files</h4>
+              <div class="tool-chips"><span>README.md</span><span>glue_job.py</span><span>athena_setup.sql</span><span>athena_analysis.sql</span></div>
+              <h4>S3, storage</h4>
+              <ol>
+                <li>Stored the raw CSV at s3://BUCKET/raw/ambulance/ambulance_response_times.csv, keeping the source file unchanged.</li>
+                <li>Reserved s3://BUCKET/curated/ambulance/ as the output location for the cleaned Parquet data.</li>
+              </ol>
+              <h4>Glue, cleaning and transform</h4>
+              <ol>
+                <li>Wrote the Glue Spark job in glue_job.py to read the raw CSV from the S3 raw location.</li>
+                <li>Cleaned and standardized the columns in the job so dates, response times, on time labels, and zones are consistent for querying.</li>
+                <li>Wrote the cleaned data to the S3 curated location as Parquet, so Athena scans a columnar format instead of the raw CSV.</li>
+              </ol>
+              <h4>Athena, setup and SQL analysis</h4>
+              <ol>
+                <li>In athena_setup.sql, created the database ambulance_pipeline and an external table over the Parquet files in the curated S3 location.</li>
+                <li>In athena_analysis.sql, checked total calls (1,000) and distinct call IDs (1,000) to confirm no calls were lost or duplicated.</li>
+                <li>Calculated the average response time (12.53 minutes), on time calls (719), and the on time rate (71.90%).</li>
+                <li>Checked for missing or invalid dates, response times, and on time labels, and found 0 in each field.</li>
+                <li>Grouped the on time rate by zone, which put Frisco highest at 77.14% across 105 calls and Arlington lowest at 67.82% across 87 calls.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The flow on the left is the pipeline itself, S3 raw CSV to Glue Spark job to S3 Parquet to Athena SQL to Tableau, and the bars are the validated on time rates from the Athena analysis.</div>
+              <h4>Deliverable</h4>
+              <p>AWS pipeline documented from the build files: README.md, glue_job.py, athena_setup.sql, and athena_analysis.sql. No live Tableau or Power BI demo for this project.</p>
             </div>
           </details>
         </div>
