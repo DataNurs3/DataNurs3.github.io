@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_calls
+    description: "Cleaned AMR calls, one row per call, Jan to Jun 2026."
+    columns:
+      - name: call_id
+        description: "Unique call identifier, for example EMS-0001."
+        tests:
+          - unique
+          - not_null
+      - name: response_time_min
+        description: "Minutes from dispatch to arrival."
+        tests:
+          - not_null
+      - name: is_on_time
+        description: "1 when the call was on time, 0 when it was not."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  - name: fct_response_by_city
+    description: "On time rate and average response by city (Zone)."
+
+  - name: fct_response_by_priority
+    description: "On time rate and average response by priority."
