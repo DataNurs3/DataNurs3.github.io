@@ -1,0 +1,17 @@
+name: 'amr_response_times'
+version: '1.0.0'
+config-version: 2
+profile: 'amr_response_times'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  amr_response_times:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,7 @@
+amr_response_times:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb
+      threads: 4
