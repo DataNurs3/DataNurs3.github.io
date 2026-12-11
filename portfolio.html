@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Adewunmi Akinsanya — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#e8eef7; --surface:#ffffff; --surface2:#eff4fb;
+    --ink:#0f2340; --muted:#435a75; --line:#cbd8ec;
+    --teal:#1a5fb4; --teal2:#0f2f5a; --copper:#2f7fc1; --copper-bg:#e0ecfb;
+    --chip:#e2ebf8;
+    --shadow:0 10px 30px rgba(15,47,90,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1628; --bg2:#0e1e38; --surface:#12233d; --surface2:#162a4a;
+      --ink:#e6eefb; --muted:#a9bedd; --line:#233a5e;
+      --teal:#6aa8e8; --teal2:#93c2f2; --copper:#8abcf0; --copper-bg:#1a3358;
+      --chip:#1c3153;
+      --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+  a{color:var(--teal)}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Hero */
+  .hero{background:var(--teal2);color:#fff;padding:44px 0 36px}
+  @media (prefers-color-scheme: dark){.hero{background:#0a2242}}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:start}
+  @media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#a8cdf5;margin:0 0 10px}
+  h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(36px,6vw,54px);line-height:1.02;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+  .name-row{display:flex;align-items:center;gap:16px;margin:0 0 10px}
+  .name-row h1{margin:0}
+  @media(max-width:480px){.name-row{gap:12px}}
+  .hero-title{font-size:clamp(18px,2.6vw,22px);font-weight:600;margin:0 0 14px;color:#cfe3f8}
+  .hero p.lede{color:#ddeafb;margin:0 0 20px;max-width:56ch;font-size:16.5px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;border:1px solid transparent}
+  .btn-primary{background:#fff;color:#0f2f5a}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px}
+  .hero-card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;color:#a8cdf5}
+  .hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+  .hero-card li{display:flex;gap:10px;align-items:flex-start}
+  .dot{width:8px;height:8px;border-radius:50%;background:#7fb3ec;flex:none;margin-top:8px}
+  /* Nav strip */
+  .strip{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+  .strip-inner{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+  .strip a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .strip a:hover{background:var(--chip)}
+  /* Sections */
+  section{padding:36px 0 8px}
+  h2.sec{font-family:"Newsreader",Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 8px}
+  .sec-intro{color:var(--muted);max-width:68ch;margin:0 0 20px}
+  .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.focus-grid{grid-template-columns:1fr}}
+  .focus{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .focus h3{margin:0 0 6px;font-size:17px}
+  .focus p{margin:0;color:var(--muted);font-size:14.5px}
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:760px){.skills{grid-template-columns:1fr}}
+  .skill-group{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+  .skill-group h3{margin:0 0 10px;font-size:15px;letter-spacing:.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--chip);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600}
+  .chip.hot{background:var(--copper-bg);color:var(--copper)}
+  /* Projects */
+  .projects{display:grid;grid-template-columns:1fr;gap:18px}
+  .proj{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);display:grid;grid-template-columns:360px 1fr}
+  @media(max-width:820px){.proj{grid-template-columns:1fr}}
+  .viz{padding:18px;background:linear-gradient(180deg,var(--surface2),var(--bg2));border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:10px}
+  @media(max-width:820px){.viz{border-right:none;border-bottom:1px solid var(--line)}}
+  .viz h4{margin:0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .hrow{display:grid;grid-template-columns:84px 1fr 56px;align-items:center;gap:10px;font-size:13px}
+  .hrow .hl{font-weight:600;color:var(--ink)}
+  .htrack{background:var(--chip);border-radius:6px;height:15px;overflow:hidden}
+  .hfill{height:100%;background:var(--teal);border-radius:6px}
+  .hfill.c{background:var(--copper)}
+  .hrow .hv{font-weight:700;text-align:right;color:var(--ink)}
+  .viz .vnote{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.35}
+  .fbox small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+  .farrow{color:var(--teal);font-weight:700;font-size:16px}
+  .fbox.result{background:var(--copper-bg);border-color:var(--copper);color:var(--ink)}
+  .proj-body{padding:20px}
+  .proj-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--chip);padding:5px 9px;border-radius:999px}
+  .tag.gold{background:var(--copper-bg);color:var(--copper)}
+  .proj h3{margin:0 0 6px;font-size:21px;line-height:1.3}
+  .proj p{margin:0;color:var(--muted);font-size:14.5px}
+  .proj ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+  .kpis{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+  .kpi{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 13px}
+  .kpi b{display:block;font-size:16.5px;line-height:1.25;color:var(--ink)}
+  .kpi span{font-size:12px;color:var(--muted);font-weight:600}
+  .demo-link{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 18px;margin-top:16px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none}
+  .demo-link:hover{background:var(--teal2);color:#fff}
+  /* Project documentation / demo */
+  .demo-bar{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+  .demo-bar h3{margin:0 0 6px;font-size:16px}
+  .demo-bar p{margin:0;color:var(--muted);font-size:14.5px}
+  .demo-bar p + p{margin-top:8px}
+  .doc{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);overflow:hidden}
+  .doc summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:700;font-size:14.5px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .doc summary::-webkit-details-marker{display:none}
+  .doc summary::after{content:"＋";color:var(--teal);font-size:18px;line-height:1;flex:none}
+  .doc[open] summary::after{content:"−"}
+  .doc summary:hover{background:var(--chip)}
+  .doc-body{border-top:1px solid var(--line);padding:14px 16px 16px;background:var(--surface)}
+  .doc-body h4{margin:14px 0 6px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .doc-body h4:first-child{margin-top:0}
+  .doc-body p,.doc-body li{font-size:14px;color:var(--muted)}
+  .doc-body p{margin:0}
+  .doc-body ol,.doc-body ul.doc-list{margin:6px 0 0;padding-left:20px}
+  .doc-body li{margin:4px 0}
+  .tool-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tool-chips span{background:var(--chip);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .try-box{margin-top:12px;background:var(--copper-bg);border-radius:10px;padding:11px 13px;font-size:13.5px;color:var(--ink)}
+  .try-box strong{display:block;margin-bottom:2px}
+  /* Timeline */
+  .timeline{border-left:3px solid var(--line);margin-left:6px;padding-left:22px;display:grid;gap:22px}
+  .job{position:relative}
+  .job::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+  .job h3{margin:0;font-size:17px}
+  .job .where{font-weight:700;color:var(--teal);font-size:14px}
+  .job p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:68ch}
+  /* Education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.edu-grid{grid-template-columns:1fr}}
+  .edu{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface2)}
+  .edu h3{margin:0 0 4px;font-size:16px}
+  .edu p{margin:0;color:var(--muted);font-size:14.5px}
+  .license-line{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-weight:600;font-size:14.5px;background:var(--surface)}
+  /* Footer */
+  footer{margin-top:36px;background:var(--bg2);border-top:1px solid var(--line);padding:28px 0 36px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  footer p{margin:0;color:var(--muted);font-size:14.5px;max-width:52ch}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Portfolio · Lewisville, Texas</p>
+      <div class="name-row">
+        <h1>Adewunmi F. Akinsanya</h1>
+      </div>
+      <p class="hero-title">Data Engineering &amp; Data Science</p>
+      <p class="lede">I build data pipelines, dashboards, and machine learning models that help teams understand performance, spot trends, and decide what to investigate next. My projects span sales, finance, and healthcare. I am pursuing an MBA in Organizational Leadership with a minor in Project Management, and an MS in Data Science at Eastern University.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/adewunmi-a-b8b508146" target="_blank" rel="noopener">View LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="#projects">See projects</a>
+        <a class="btn btn-ghost" href="#experience">See experience</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="At a glance">
+      <h2>At a glance</h2>
+      <ul>
+        <li><span class="dot"></span><span><strong>Education:</strong> MBA in Organizational Leadership (minor in Project Management) and MS in Data Science, graduating May 2027</span></li>
+        <li><span class="dot"></span><span><strong>Core tools:</strong> Tableau, Power BI, SQL, Python, Pandas and R</span></li>
+        <li><span class="dot"></span><span><strong>Target roles:</strong> Data Scientist, Machine Learning Engineer, Analytics Engineer, Data Engineer</span></li>
+        <li><span class="dot"></span><span><strong>Based in:</strong> Lewisville, TX, open to remote and Dallas-Fort Worth roles</span></li>
+        <li><span class="dot"></span><span><strong>Projects:</strong> 7 projects, including a 5 part AMR case study in Power BI, AWS, machine learning, AI, and dbt</span></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<nav class="strip" aria-label="Page sections">
+  <div class="wrap strip-inner">
+    <a href="#about">About</a>
+    <a href="#focus">Focus</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2 class="sec">About</h2>
+    <p class="sec-intro">I am completing an MBA in Organizational Leadership (minor in Project Management) and an MS in Data Science at Eastern University, graduating May 2027. I am targeting data engineering, data science, and AI roles. I prepare data with SQL, Python, Pandas, and R, and I build data pipelines that move data from source to storage to analytics. I build machine learning models in Python with scikit-learn, including a Random Forest model that predicted on-time ambulance response with 93.5 percent accuracy. I work with operational data every day, so I know how that data is captured, where it breaks down, and what decision makers need from it. I use Tableau and Power BI to make the results clear.</p>
+  </section>
+
+  <section id="focus">
+    <h2 class="sec">Where I fit best</h2>
+    <p class="sec-intro">These are the roles I am targeting as I move into data engineering, data science, and AI work full time.</p>
+    <div class="focus-grid">
+      <article class="focus">
+        <h3>Data Scientist</h3>
+        <p>Analyzing data to find patterns, test ideas, and answer business questions. Using statistics, Python, Pandas, and R to turn messy operational data into clear findings and recommendations that decision makers can act on.</p>
+      </article>
+      <article class="focus">
+        <h3>Machine Learning Engineer</h3>
+        <p>Building and evaluating machine learning models in Python with scikit-learn, including a Random Forest model that predicted on-time ambulance response with 93.5 percent accuracy.</p>
+      </article>
+      <article class="focus">
+        <h3>Analytics Engineer</h3>
+        <p>Building clean, reliable transformation layers with SQL, so data is ready to query, visualize, and model. Focused on clear definitions, tested logic, and well documented datasets that teams can trust.</p>
+      </article>
+      <article class="focus">
+        <h3>Data Engineer</h3>
+        <p>Building and managing data pipelines, moving data from source to storage to analytics. Focused on clean, reliable ETL and data store management with SQL, Python, and Spark, so the data is ready to query, visualize, and model.</p>
+      </article>
+      <article class="focus">
+        <h3>Tableau Developer</h3>
+        <p>Creating interactive Tableau dashboards with filters, parameters and drill downs that let users explore the data on their own.</p>
+      </article>
+      <article class="focus">
+        <h3>Healthcare Data Analyst</h3>
+        <p>Working with clinical, quality and operational data, checking it against source documentation and flagging anomalies for review.</p>
+      </article>
+      <article class="focus">
+        <h3>Data Visualization Specialist</h3>
+        <p>Designing clean, readable visuals in Tableau and Power BI, with careful attention to layout, labeling and what the viewer needs to do next.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="sec">Skills</h2>
+    <p class="sec-intro">Tools and methods from graduate coursework and quality and operations work.</p>
+    <div class="skills">
+      <div class="skill-group">
+        <h3>Visualization and BI</h3>
+        <div class="chips">
+          <span class="chip hot">Tableau</span>
+          <span class="chip hot">Power BI</span>
+          <span class="chip">Dashboard design</span>
+          <span class="chip">Reporting for nontechnical audiences</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data and programming</h3>
+        <div class="chips">
+          <span class="chip hot">SQL</span>
+          <span class="chip">SQL window functions</span>
+          <span class="chip hot">Python</span>
+          <span class="chip">Pandas</span>
+          <span class="chip hot">R</span>
+          <span class="chip">tidyverse · ggplot2</span>
+          <span class="chip">Regression modeling</span>
+          <span class="chip">Machine learning</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Platform and delivery</h3>
+        <div class="chips">
+          <span class="chip">AWS familiarity</span>
+          <span class="chip">Data warehousing and ETL concepts</span>
+          <span class="chip">Workflow documentation</span>
+          <span class="chip">Staff training and guidance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="sec">Projects</h2>
+    <p class="sec-intro">Seven projects from graduate coursework and portfolio builds, including a 5 part AMR case study on the same 1,000 AMR calls, Jan to Jun 2026.</p>
+    <div class="projects" id="projectGrid">
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing on time rates by distance and priority: calls 0 to 5 miles were on time 100 percent of the time and calls 10 to 15 miles only 42.9 percent; P1 Critical calls were on time 43.9 percent and P3 Non-Urgent calls 99.2 percent. Distance Miles was the most important feature in the Random Forest at 39.4 percent of importance">
+          <h4>On time rate by distance</h4>
+          <div class="hrow"><span class="hl">0 to 5 mi</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">100%</span></div>
+          <div class="hrow"><span class="hl">10 to 15 mi</span><div class="htrack"><div class="hfill c" style="width:43%"></div></div><span class="hv">42.9%</span></div>
+          <h4 style="margin-top:8px">On time rate by priority</h4>
+          <div class="hrow"><span class="hl">P1 Critical</span><div class="htrack"><div class="hfill" style="width:44%"></div></div><span class="hv">43.9%</span></div>
+          <div class="hrow"><span class="hl">P3 Non-Urgent</span><div class="htrack"><div class="hfill c" style="width:99%"></div></div><span class="hv">99.2%</span></div>
+          <p class="vnote">Distance Miles was the most important feature in the Random Forest, at 39.4% of feature importance, followed by Priority.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Python</span><span class="tag">scikit-learn</span><span class="tag">Machine learning</span><span class="tag">Classification</span></div>
+          <h3>Predicting On-Time Ambulance Response</h3>
+          <p><strong>Part of the AMR case study, using the same 1,000 call AMR dataset, Jan to Jun 2026. Part 3, machine learning prediction, builds on the Power BI dashboard and the AWS pipeline.</strong> Built a machine learning project in Python that predicts whether an AMR call will be on time, using only what is known at dispatch: Zone, Service, Priority, Call Type, Distance Miles, Hour, weekday, and month. Fields that are only known after the call, Dispatch Delay Min, Travel Time Min, Response Time Min, and Outcome, were deliberately left out, so the model predicts from dispatch information alone. Two models were trained and compared, Logistic Regression and Random Forest.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,000</b><span>Calls, Jan to Jun 2026</span></div>
+            <div class="kpi"><b>719</b><span>On time calls (71.9%)</span></div>
+            <div class="kpi"><b>93.5%</b><span>Random Forest accuracy</span></div>
+            <div class="kpi"><b>83.9%</b><span>Random Forest late recall</span></div>
+            <div class="kpi"><b>92.2%</b><span>Random Forest late precision</span></div>
+            <div class="kpi"><b>88%</b><span>Logistic Regression accuracy</span></div>
+          </div>
+          <ul>
+            <li>Random Forest was the stronger model at 93.5% accuracy: it caught 47 of the 56 late calls in the test set (recall 83.9%), was right 92.2% of the time when it predicted late, and caught 140 of the 144 on-time calls</li>
+            <li>Logistic Regression reached 88% accuracy, with the same late recall of 83.9% but lower precision at 75.8%, so more of its late flags were false alarms</li>
+            <li>Distance Miles was the most important feature at 39.4% of Random Forest importance, followed by Priority: calls of 0 to 5 miles were on time 100% of the time, while calls of 10 to 15 miles were on time only 42.9%</li>
+            <li>Priority showed the same split: P1 Critical calls were on time only 43.9% of the time, while P3 Non-Urgent calls were on time 99.2%</li>
+          </ul>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Python</span><span>scikit-learn</span><span>Logistic Regression</span><span>Random Forest</span></div>
+              <h4>Data</h4>
+              <p>ambulance_response_times.csv, the same AMR dataset used in the Power BI dashboard and the AWS pipeline: 1,000 calls, January to June 2026, with 719 on time (71.9%). The target is whether a call was on time.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li><strong>Features:</strong> Used only what is known at dispatch, Zone, Service, Priority, Call Type, Distance Miles, Hour, weekday, and month, with the categorical fields encoded for modeling.</li>
+                <li><strong>Excluded on purpose:</strong> Dispatch Delay Min, Travel Time Min, Response Time Min, and Outcome were left out, because they are only known after the call and would leak the answer into the model.</li>
+                <li><strong>Split:</strong> Split the 1,000 calls into a stratified 80/20 train and test set, 800 calls to train and 200 to test, keeping the on time share the same in both.</li>
+                <li><strong>Models:</strong> Trained Logistic Regression as the explainable baseline, then a Random Forest, and compared both on accuracy, and on recall and precision for late calls, the class that matters most here.</li>
+                <li><strong>Results:</strong> Random Forest reached 93.5% accuracy, catching 47 of 56 late calls (recall 83.9%) with 92.2% precision, and 140 of 144 on-time calls. Logistic Regression reached 88% accuracy, with late recall of 83.9% and precision of 75.8%.</li>
+                <li><strong>Feature importance:</strong> Read the Random Forest feature importances, which put Distance Miles first at 39.4%, followed by Priority, and checked them against the on time rates by distance band and priority.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual on time rates by distance and priority from the dataset, the pattern the model learned from: 0 to 5 miles at 100% on time against 42.9% at 10 to 15 miles, and P1 Critical at 43.9% against P3 Non-Urgent at 99.2%.</div>
+              <h4>Deliverable</h4>
+              <p>Python machine learning project with two trained and compared classification models, Logistic Regression and Random Forest, documented here with its test set results and feature importances.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing average response time by mode: AMR Ground 11.3 minutes and AMR Flight 29.1 minutes; and on time rates of 71.9 percent overall and 43.9 percent for P1 critical calls">
+          <h4>Avg response time by mode</h4>
+          <div class="hrow"><span class="hl">Ground</span><div class="htrack"><div class="hfill" style="width:39%"></div></div><span class="hv">11.3 min</span></div>
+          <div class="hrow"><span class="hl">Flight</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">29.1 min</span></div>
+          <h4 style="margin-top:8px">On time rate</h4>
+          <div class="hrow"><span class="hl">All calls</span><div class="htrack"><div class="hfill" style="width:72%"></div></div><span class="hv">71.9%</span></div>
+          <div class="hrow"><span class="hl">P1 critical</span><div class="htrack"><div class="hfill c" style="width:44%"></div></div><span class="hv">43.9%</span></div>
+          <p class="vnote">Flight responses averaged 29.1 minutes against 11.3 minutes for ground, and P1 critical calls were on time 43.9% of the time, well below the 71.9% overall rate.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Power BI</span><span class="tag">3 pages</span><span class="tag">27 visuals</span><span class="tag">Power BI Project (.pbip)</span></div>
+          <h3>AMR Response Times Dashboard</h3>
+          <p><strong>Part of the AMR case study, using the same 1,000 call AMR dataset, Jan to Jun 2026. Part 1, Power BI dashboard, the first view of the same 1,000 calls.</strong> Built in Power BI from synthetic AMR response time data, January to June 2026, covering 1,000 calls across AMR Ground and AMR Flight, so it covers both ground ambulance and air transport. The report has 3 pages, Overview, Response Time by Zone and Priority, and Peak Hours and Distance, with 27 visuals, and the model carries measures for Total Calls, Avg Response Time, On Time Calls, On Time Rate, and P1 On Time Rate.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,000</b><span>Total calls</span></div>
+            <div class="kpi"><b>71.9%</b><span>On time rate</span></div>
+            <div class="kpi"><b>12.5 min</b><span>Avg response time</span></div>
+            <div class="kpi"><b>11.3 min</b><span>Ground avg response</span></div>
+            <div class="kpi"><b>29.1 min</b><span>Flight avg response</span></div>
+            <div class="kpi"><b>43.9%</b><span>P1 critical on time rate</span></div>
+          </div>
+          <ul>
+            <li>Across 1,000 calls, the average response time was 12.5 minutes, with 71.9% of calls on time</li>
+            <li>AMR Ground averaged 11.3 minutes per response, while AMR Flight averaged 29.1 minutes</li>
+            <li>P1 critical calls were on time only 43.9% of the time, the weakest performance in the report and the clearest area to investigate</li>
+          </ul>
+          <p style="margin-top:16px;font-size:14px">This is a Power BI project (.pbip), with the interactive version available in Power BI Service.</p>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Power BI</span><span>Power BI Project (.pbip)</span><span>DAX Measures</span><span>3 Report Pages</span></div>
+              <h4>Data</h4>
+              <p>Synthetic AMR response time data, January to June 2026: 1,000 calls across AMR Ground and AMR Flight, covering both ground ambulance and air transport, with response times, zones, priorities, and distances.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Loaded the AMR call data into the Power BI semantic model and checked the call count (1,000) and date range (January to June 2026) before charting.</li>
+                <li>Created the model's measures: Total Calls, Avg Response Time, On Time Calls, On Time Rate, and P1 On Time Rate.</li>
+                <li>Built the Overview page with the headline KPIs: 1,000 total calls, 12.5 minute average response time, and a 71.9% on time rate.</li>
+                <li>Built Response Time by Zone and Priority, comparing ground (11.3 minutes) and flight (29.1 minutes) averages and showing the P1 critical on time rate of 43.9%.</li>
+                <li>Built Peak Hours and Distance to show when calls cluster and how distance relates to response time.</li>
+                <li>Formatted all 27 visuals across the 3 pages consistently and saved the work as a Power BI Project (.pbip), with the report and semantic model kept together as a project.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual averages and on time rates from the model. The full report lets you move between the 3 pages and break response times down by zone, priority, hour, and distance.</div>
+              <h4>Deliverable</h4>
+              <p>Power BI Project (.pbip) with 3 report pages and 27 visuals, built on a semantic model with 5 DAX measures. Interactive version available in Power BI Service.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Pipeline flow from S3 raw CSV through an AWS Glue Spark job to S3 Parquet and Athena SQL, with on time rate by zone: Frisco highest at 77.14 percent across 105 calls and Arlington lowest at 67.82 percent across 87 calls, against 71.90 percent overall">
+          <h4>Pipeline flow</h4>
+          <div class="flow">
+            <div class="fbox">S3<small>Raw CSV</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox">AWS Glue<small>Spark job</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox">S3<small>Parquet</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox">Athena<small>SQL</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox result">Tableau<small>Downstream view</small></div>
+          </div>
+          <h4 style="margin-top:8px">On time rate by zone</h4>
+          <div class="hrow"><span class="hl">Frisco</span><div class="htrack"><div class="hfill" style="width:77%"></div></div><span class="hv">77.14%</span></div>
+          <div class="hrow"><span class="hl">All zones</span><div class="htrack"><div class="hfill" style="width:72%"></div></div><span class="hv">71.90%</span></div>
+          <div class="hrow"><span class="hl">Arlington</span><div class="htrack"><div class="hfill c" style="width:68%"></div></div><span class="hv">67.82%</span></div>
+          <p class="vnote">Frisco had the highest on time rate at 77.14% across 105 calls, and Arlington the lowest at 67.82% across 87 calls. Validation found 0 missing or invalid dates, response times, or on time labels.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">AWS</span><span class="tag">S3 · Glue · Athena</span><span class="tag">Parquet</span><span class="tag">SQL</span></div>
+          <h3>Ambulance Response Times AWS Pipeline</h3>
+          <p><strong>Part of the AMR case study, using the same 1,000 call AMR dataset, Jan to Jun 2026. Part 2, AWS pipeline, S3 to Glue to Athena, the same 1,000 calls prepared for analysis.</strong> Built an AWS data pipeline on the same 1,000 call AMR dataset used in the Power BI dashboard. The raw CSV lands in S3, an AWS Glue Spark job cleans and standardizes the columns and writes Parquet back to S3, and Amazon Athena queries the curated data with SQL, with Tableau as the downstream visualization layer.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,000</b><span>Total calls</span></div>
+            <div class="kpi"><b>1,000</b><span>Distinct call IDs</span></div>
+            <div class="kpi"><b>12.53 min</b><span>Avg response time</span></div>
+            <div class="kpi"><b>719</b><span>On time calls</span></div>
+            <div class="kpi"><b>71.90%</b><span>On time rate</span></div>
+            <div class="kpi"><b>0</b><span>Missing or invalid fields</span></div>
+          </div>
+          <ul>
+            <li>Validated results matched the dataset: 1,000 total calls and 1,000 distinct call IDs, an average response time of 12.53 minutes, and 719 on time calls for a 71.90% on time rate</li>
+            <li>Data quality checks came back clean, with 0 missing or invalid dates, 0 missing or invalid response times, and 0 missing or invalid on time labels</li>
+            <li>By zone, Frisco had the highest on time rate at 77.14% across 105 calls, and Arlington the lowest at 67.82% across 87 calls</li>
+          </ul>
+          <p style="margin-top:16px;font-size:14px">This pipeline is documented in README.md, glue_job.py, athena_setup.sql, and athena_analysis.sql.</p>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Amazon S3</span><span>AWS Glue</span><span>Spark</span><span>Parquet</span><span>Amazon Athena</span><span>SQL</span><span>Tableau</span></div>
+              <h4>Data</h4>
+              <p>The same 1,000 call AMR ambulance response times dataset used in the Power BI dashboard, covering call dates, response times, on time labels, and zones.</p>
+              <h4>Files</h4>
+              <div class="tool-chips"><span>README.md</span><span>glue_job.py</span><span>athena_setup.sql</span><span>athena_analysis.sql</span></div>
+              <h4>S3, storage</h4>
+              <ol>
+                <li>Stored the raw CSV at s3://BUCKET/raw/ambulance/ambulance_response_times.csv, keeping the source file unchanged.</li>
+                <li>Reserved s3://BUCKET/curated/ambulance/ as the output location for the cleaned Parquet data.</li>
+              </ol>
+              <h4>Glue, cleaning and transform</h4>
+              <ol>
+                <li>Wrote the Glue Spark job in glue_job.py to read the raw CSV from the S3 raw location.</li>
+                <li>Cleaned and standardized the columns in the job so dates, response times, on time labels, and zones are consistent for querying.</li>
+                <li>Wrote the cleaned data to the S3 curated location as Parquet, so Athena scans a columnar format instead of the raw CSV.</li>
+              </ol>
+              <h4>Athena, setup and SQL analysis</h4>
+              <ol>
+                <li>In athena_setup.sql, created the database ambulance_pipeline and an external table over the Parquet files in the curated S3 location.</li>
+                <li>In athena_analysis.sql, checked total calls (1,000) and distinct call IDs (1,000) to confirm no calls were lost or duplicated.</li>
+                <li>Calculated the average response time (12.53 minutes), on time calls (719), and the on time rate (71.90%).</li>
+                <li>Checked for missing or invalid dates, response times, and on time labels, and found 0 in each field.</li>
+                <li>Grouped the on time rate by zone, which put Frisco highest at 77.14% across 105 calls and Arlington lowest at 67.82% across 87 calls.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The flow on the left is the pipeline itself, S3 raw CSV to Glue Spark job to S3 Parquet to Athena SQL to Tableau, and the bars are the validated on time rates from the Athena analysis.</div>
+              <h4>Deliverable</h4>
+              <p>AWS pipeline documented from the build files: README.md, glue_job.py, athena_setup.sql, and athena_analysis.sql.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing on time rate by priority for the AMR AI Assistant: P1 calls were on time 43.9 percent and P3 calls 99.2 percent; and average response time of 12.53 minutes overall and 13.13 minutes in Lewisville, the slowest zone">
+          <h4>On time rate by priority</h4>
+          <div class="hrow"><span class="hl">P1</span><div class="htrack"><div class="hfill" style="width:44%"></div></div><span class="hv">43.9%</span></div>
+          <div class="hrow"><span class="hl">P3</span><div class="htrack"><div class="hfill c" style="width:99%"></div></div><span class="hv">99.2%</span></div>
+          <h4 style="margin-top:8px">Avg response time</h4>
+          <div class="hrow"><span class="hl">All zones</span><div class="htrack"><div class="hfill" style="width:95%"></div></div><span class="hv">12.53 min</span></div>
+          <div class="hrow"><span class="hl">Lewisville</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">13.13 min</span></div>
+          <p class="vnote">Lewisville was the slowest zone at 13.13 minutes, and Arlington had the lowest on time rate at 67.8%. Answers cite numbers from the data and say when a question cannot be answered from the dataset.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Python</span><span class="tag">Pandas</span><span class="tag">Question answering</span><span class="tag">Grounded answers</span></div>
+          <h3>AMR AI Assistant</h3>
+          <p><strong>Part of the AMR case study, Part 4.</strong> A question answering assistant over the same 1,000 AMR calls, Jan to Jun 2026. Ask which zone was slowest, why P1 calls were late, or what the on-time rate was by priority, and it answers with numbers cited from the data. Built in Python with Pandas, with grounded answers only, it says when a question cannot be answered from the dataset instead of guessing. The language model step is on hold for now.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,000</b><span>Calls, Jan to Jun 2026</span></div>
+            <div class="kpi"><b>12.53 min</b><span>Average response time</span></div>
+            <div class="kpi"><b>719</b><span>On time calls</span></div>
+            <div class="kpi"><b>71.9%</b><span>On time rate</span></div>
+            <div class="kpi"><b>13.13 min</b><span>Lewisville, slowest zone</span></div>
+            <div class="kpi"><b>67.8%</b><span>Arlington, lowest on time</span></div>
+            <div class="kpi"><b>43.9%</b><span>P1 on time</span></div>
+            <div class="kpi"><b>99.2%</b><span>P3 on time</span></div>
+          </div>
+          <ul>
+            <li>Slowest zone was Lewisville at 13.13 minutes average, while Arlington had the lowest on time rate at 67.8%</li>
+            <li>Priority showed a wide split: P1 calls were on time 43.9% of the time, compared with P3 calls at 99.2%</li>
+            <li>Grounded answers only: when a question cannot be answered from the dataset, the assistant says so instead of guessing</li>
+          </ul>
+          <p style="margin-top:16px;font-size:14px">Deliverable is amr_ai_assistant.py and README, built in Python with Pandas, with no paid API. The language model step is on hold for now.</p>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Python</span><span>Pandas</span></div>
+              <h4>Data</h4>
+              <p>The same 1,000 call AMR dataset used in the dashboard, pipeline, and prediction projects, January to June 2026, with 719 on time calls (71.9%) and an average response time of 12.53 minutes.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li><strong>Load and check:</strong> Loaded the 1,000 calls in Python with Pandas and confirmed the headline figures, 12.53 minute average, 719 on time, and a 71.9% on time rate.</li>
+                <li><strong>Question handling:</strong> Built grounded lookups for the questions the data can answer, including slowest zone, on time rate by priority, and why P1 calls were late.</li>
+                <li><strong>Cited answers:</strong> Each answer returns the numbers from the dataset behind it, for example Lewisville at 13.13 minutes, Arlington at 67.8% on time, P1 at 43.9%, and P3 at 99.2%.</li>
+                <li><strong>Honest limits:</strong> If a question cannot be answered from the dataset, the assistant says so instead of guessing. No paid API is used, and the language model step is on hold for now.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The bars on the left are the actual figures the assistant cites: on time rate by priority, P1 at 43.9% against P3 at 99.2%, and average response time, 12.53 minutes overall against 13.13 minutes in Lewisville, the slowest zone.</div>
+              <h4>Deliverable</h4>
+              <p>amr_ai_assistant.py and README, Python with Pandas, no paid API.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="dbt model flow from the raw calls seed through staging model stg_calls to fact models fct_response_by_city and fct_response_by_priority, with on time rate by city: Frisco highest at 77.14 percent and Arlington lowest at 67.82 percent, and average response time by priority: P1 11.82 minutes, P2 12.14 minutes, and P3 14.12 minutes">
+          <h4>dbt model flow</h4>
+          <div class="flow">
+            <div class="fbox">Seed<small>1,000 calls CSV</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox">stg_calls<small>Staging model</small></div>
+            <span class="farrow">→</span>
+            <div class="fbox result">fct models<small>By city &amp; priority</small></div>
+          </div>
+          <h4 style="margin-top:8px">On time rate by city</h4>
+          <div class="hrow"><span class="hl">Frisco</span><div class="htrack"><div class="hfill" style="width:77%"></div></div><span class="hv">77.14%</span></div>
+          <div class="hrow"><span class="hl">Arlington</span><div class="htrack"><div class="hfill c" style="width:68%"></div></div><span class="hv">67.82%</span></div>
+          <h4 style="margin-top:8px">Avg response by priority</h4>
+          <div class="hrow"><span class="hl">P1</span><div class="htrack"><div class="hfill" style="width:84%"></div></div><span class="hv">11.82 min</span></div>
+          <div class="hrow"><span class="hl">P2</span><div class="htrack"><div class="hfill" style="width:86%"></div></div><span class="hv">12.14 min</span></div>
+          <div class="hrow"><span class="hl">P3</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">14.12 min</span></div>
+          <p class="vnote">Frisco had the highest on time rate at 77.14% and Arlington the lowest at 67.82%. Average response was fastest for P1 at 11.82 minutes and slowest for P3 at 14.12 minutes.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">dbt Core</span><span class="tag">DuckDB</span><span class="tag">SQL</span><span class="tag">Data modeling</span></div>
+          <h3>AMR dbt Transformation</h3>
+          <p><strong>Part of the AMR case study, Part 5.</strong> Built with dbt Core and DuckDB on the same 1,000 AMR calls, Jan to Jun 2026. The staging model stg_calls cleans the raw calls, and the fact models fct_response_by_city and fct_response_by_priority summarize response performance by city and by priority, with tests checking that call IDs are unique, response times are not null, and the on time flag is 0 or 1.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,000</b><span>Calls, Jan to Jun 2026</span></div>
+            <div class="kpi"><b>3</b><span>dbt models</span></div>
+            <div class="kpi"><b>77.14%</b><span>Frisco on time rate</span></div>
+            <div class="kpi"><b>67.82%</b><span>Arlington on time rate</span></div>
+            <div class="kpi"><b>11.82 min</b><span>P1 avg response</span></div>
+            <div class="kpi"><b>14.12 min</b><span>P3 avg response</span></div>
+          </div>
+          <ul>
+            <li>Staging model stg_calls cleans and standardizes the 1,000 raw AMR calls for analysis</li>
+            <li>fct_response_by_city rolls up calls, average response time, and on time rate by city, with Frisco highest at 77.14% and Arlington lowest at 67.82%</li>
+            <li>fct_response_by_priority rolls up the same measures by priority: P1 averaged 11.82 minutes, P2 12.14 minutes, and P3 14.12 minutes</li>
+            <li>Tests check for a unique call ID, a non null response time, and an on time flag of 0 or 1, so bad rows fail the build instead of reaching the results</li>
+          </ul>
+          <a class="demo-link" href="https://github.com/DataNurs3/DataNurs3.github.io/tree/main/dbt-amr-starter" target="_blank" rel="noopener">View project on GitHub ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>dbt Core</span><span>DuckDB</span><span>SQL</span></div>
+              <h4>Data</h4>
+              <p>The same 1,000 call AMR dataset used in the dashboard, pipeline, prediction, and AI assistant projects, January to June 2026, loaded into dbt as a seed.</p>
+              <h4>Models</h4>
+              <div class="tool-chips"><span>stg_calls</span><span>fct_response_by_city</span><span>fct_response_by_priority</span></div>
+              <h4>Build steps</h4>
+              <ol>
+                <li><strong>Seed:</strong> Loaded the 1,000 AMR calls into DuckDB with dbt seed, keeping the raw data unchanged as the source for the models.</li>
+                <li><strong>Staging:</strong> Built stg_calls to clean and standardize the raw calls, so every downstream model starts from the same checked data.</li>
+                <li><strong>Fact by city:</strong> Built fct_response_by_city to aggregate call counts, average response time, and on time rate by city, which put Frisco highest at 77.14% and Arlington lowest at 67.82%.</li>
+                <li><strong>Fact by priority:</strong> Built fct_response_by_priority to aggregate the same measures by priority, with P1 at 11.82 minutes, P2 at 12.14 minutes, and P3 at 14.12 minutes on average.</li>
+                <li><strong>Tests:</strong> Added tests for a unique call ID, a non null response time, and an on time flag of 0 or 1, and ran dbt test to confirm the models pass.</li>
+              </ol>
+              <div class="try-box"><strong>What this preview shows</strong> The flow on the left is the dbt project itself, seed to stg_calls to the two fact models, and the bars are the results from those fact models: on time rate by city and average response time by priority.</div>
+              <h4>Deliverable</h4>
+              <p>dbt project with dbt Core and DuckDB: seed, staging model stg_calls, fact models fct_response_by_city and fct_response_by_priority, and data tests. Full project linked above on GitHub.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Bar chart of revenue by region: West 29.1 million dollars, South 26.4 million, Midwest 17.5 million, Northeast 9.6 million">
+          <h4>Revenue by region</h4>
+          <div class="hrow"><span class="hl">West</span><div class="htrack"><div class="hfill" style="width:100%"></div></div><span class="hv">$29.1M</span></div>
+          <div class="hrow"><span class="hl">South</span><div class="htrack"><div class="hfill" style="width:91%"></div></div><span class="hv">$26.4M</span></div>
+          <div class="hrow"><span class="hl">Midwest</span><div class="htrack"><div class="hfill c" style="width:60%"></div></div><span class="hv">$17.5M</span></div>
+          <div class="hrow"><span class="hl">Northeast</span><div class="htrack"><div class="hfill c" style="width:33%"></div></div><span class="hv">$9.6M</span></div>
+          <p class="vnote">California alone accounts for $17.3M of the West total, followed by Texas at $8.3M and Illinois at $6.5M.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">Dashboard + 10-slide story</span><span class="tag gold">Live demo</span></div>
+          <h3>Regional Sales Analysis</h3>
+          <p>Analyzed 7,983 sales orders from June 2018 to December 2020 and built a six-chart Tableau dashboard with a Region filter that updates every view, a Top N Categories parameter control, a reference line and a trend line, plus a 10-slide story that walks through the findings.</p>
+          <div class="kpis">
+            <div class="kpi"><b>7,983</b><span>Orders, 2018 to 2020</span></div>
+            <div class="kpi"><b>$82.6M</b><span>Total revenue</span></div>
+            <div class="kpi"><b>$30.9M</b><span>Gross profit</span></div>
+            <div class="kpi"><b>37.3%</b><span>Profit margin</span></div>
+          </div>
+          <ul>
+            <li>The West led all regions at $29.1M, and In-Store was the top channel at $34.0M, ahead of Online at $24.6M</li>
+            <li>Delivery averaged 20.7 days and was flat across regions (20.5 to 20.9 days), pointing to a system-wide issue rather than a regional one</li>
+            <li>No order lost money, and category margins stayed tight at 34.4% to 40.3%, so profit was driven by volume</li>
+          </ul>
+          <a class="demo-link" href="https://public.tableau.com/views/DTSC600_FinalProject_AdewunmiAkinsanya/StoreProfitbyLocation-AdewunmiAkinsanya?:language=en-US&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Tableau</span><span>Tableau Dashboard</span><span>Tableau Story</span><span>Filters &amp; Parameters</span></div>
+              <h4>Data</h4>
+              <p>7,983 sales orders, June 2018 to December 2020, with region, state, channel, category, revenue, profit, and delivery time.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Connected and checked the orders data in Tableau, validating totals for revenue ($82.6M) and gross profit ($30.9M).</li>
+                <li>Built six charts covering revenue by region and state, channel, category, and delivery time.</li>
+                <li>Added a Region filter set to update every view on the dashboard at once.</li>
+                <li>Added a Top N Categories parameter so a viewer can change how many top categories are shown.</li>
+                <li>Added a reference line for comparison and a trend line to show change over time.</li>
+                <li>Assembled the six charts into one dashboard, then built a 10-slide Tableau Story that walks through the findings in order.</li>
+              </ol>
+              <div class="try-box"><strong>What to try in the live demo</strong> Change the Region filter and watch all six charts update together, then change the Top N control to expand or narrow the category view.</div>
+              <h4>Deliverable</h4>
+              <p>Interactive Tableau dashboard (6 charts) + 10-slide story. Live demo linked above on Tableau Public; full workbook also available on request through LinkedIn.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="viz" role="img" aria-label="Charts showing scheduled dose outcomes for 1,000 doses: 78.3 percent on time, 15.3 percent delayed, and 6.4 percent missed; and inventory alerts for 24 drugs: 5 low stock and 9 expiring in 30 days">
+          <h4>Scheduled dose outcomes, 1,000 doses</h4>
+          <div class="hrow"><span class="hl">On time</span><div class="htrack"><div class="hfill" style="width:78%"></div></div><span class="hv">78.3%</span></div>
+          <div class="hrow"><span class="hl">Delayed</span><div class="htrack"><div class="hfill c" style="width:15%"></div></div><span class="hv">15.3%</span></div>
+          <div class="hrow"><span class="hl">Missed</span><div class="htrack"><div class="hfill c" style="width:6%"></div></div><span class="hv">6.4%</span></div>
+          <h4 style="margin-top:8px">Inventory alerts, 24 drugs</h4>
+          <div class="hrow"><span class="hl">Low stock</span><div class="htrack"><div class="hfill" style="width:56%"></div></div><span class="hv">5</span></div>
+          <div class="hrow"><span class="hl">Expiring</span><div class="htrack"><div class="hfill c" style="width:100%"></div></div><span class="hv">9</span></div>
+          <p class="vnote">Disposal cost totaled $11,186.05 across 180 disposal records, with expired stock as the top reason.</p>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="tag gold">Tableau</span><span class="tag">4 dashboards</span><span class="tag">13 worksheets</span><span class="tag gold">Live demo</span></div>
+          <h3>Hospital Medication Inventory and Patient Safety Dashboard</h3>
+          <p>Built in Tableau from synthetic hospital medication inventory data, January to June 2026, covering 1,000 scheduled doses and 24 drugs across 4 units. The workbook brings inventory, administration, and disposal together in 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, built from 13 worksheets.</p>
+          <div class="kpis">
+            <div class="kpi"><b>$17,034.35</b><span>Total inventory value</span></div>
+            <div class="kpi"><b>5</b><span>Low stock count</span></div>
+            <div class="kpi"><b>9</b><span>Items expiring in 30 days</span></div>
+            <div class="kpi"><b>6.4%</b><span>Missed dose rate</span></div>
+            <div class="kpi"><b>$11,186.05</b><span>Disposal cost</span></div>
+          </div>
+          <ul>
+            <li>Overview KPIs show $17,034.35 in total inventory value, with 5 drugs at low stock and 9 items expiring in 30 days as of July 1, 2026</li>
+            <li>Of 1,000 scheduled doses, 78.3% were on time, 15.3% were delayed, and 6.4% were missed</li>
+            <li>Disposal totaled $11,186.05 across 180 records, with expired stock the top reason at 73 records, followed by partial dose waste at 41</li>
+          </ul>
+          <a class="demo-link" href="https://public.tableau.com/app/profile/adewunmi.akinsanya/viz/Hospital_Medication_Inventory_and_Patient_Safety_Dashboard/StockonHandbyUnitandDrug" target="_blank" rel="noopener">View live demo on Tableau Public ↗</a>
+          <details class="doc">
+            <summary>How it was built — tools &amp; steps</summary>
+            <div class="doc-body">
+              <h4>Tools used</h4>
+              <div class="tool-chips"><span>Tableau</span><span>4 Dashboards</span><span>13 Worksheets</span><span>3 Datasets</span></div>
+              <h4>Data</h4>
+              <p>Synthetic hospital medication data, January to June 2026: inventory for 24 drugs across 4 units, 1,000 scheduled doses, and 180 disposal records, joined on Drug Name.</p>
+              <h4>Build steps</h4>
+              <ol>
+                <li>Connected the three datasets in Tableau, inventory, administration, and disposal, and checked totals before charting, including total inventory value of $17,034.35.</li>
+                <li>Built the Overview dashboard with the headline KPIs: total inventory value, low stock count (5), items expiring in 30 days (9), and missed dose rate (6.4%).</li>
+                <li>Built Stock and Expiry, including Stock on Hand by Unit and Drug, so low stock and items nearing expiry can be spotted by unit.</li>
+                <li>Built Cost and Waste, including disposal cost by drug, covering $11,186.05 across 180 disposal records.</li>
+                <li>Built Patient Safety from the dose administration data, showing on time (78.3%), delayed (15.3%), and missed (6.4%) doses.</li>
+                <li>Formatted all 13 worksheets consistently and assembled them into the 4 dashboards, then published the workbook to Tableau Public.</li>
+              </ol>
+              <div class="try-box"><strong>What to try in the live demo</strong> Move between the 4 dashboards, Overview, Stock and Expiry, Cost and Waste, and Patient Safety, and start with Stock on Hand by Unit and Drug to see stock levels by unit.</div>
+              <h4>Deliverable</h4>
+              <p>Tableau workbook with 4 dashboards and 13 worksheets. Live demo linked above on Tableau Public.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="sec">Experience</h2>
+    <p class="sec-intro">3+ years of data analyst experience in healthcare operations, focused on queue and service metrics, data quality, and operational reporting.</p>
+    <div class="timeline">
+      <div class="job">
+        <h3>Operations Data Analyst</h3>
+        <div class="where">Global Medical Response (GMR), Lewisville, TX, May 2026 to Present</div>
+        <p>Monitor triage queues handling approximately 350 calls daily. Use queue and service metrics to flag backlogs, guide workload allocation, and report performance monthly. Identify gaps in care coordination and implement workflow improvements during navigation launches for six new city contracts. Analyze service metrics and handoff data to identify gaps in continuity across providers and internal teams. Train staff on updated handoff procedures.</p>
+      </div>
+      <div class="job">
+        <h3>Data Analyst II</h3>
+        <div class="where">Baylor Scott &amp; White Medical Center, McKinney, TX, Jul 2025 to Jul 2026</div>
+        <p>Review outcomes data and documentation patterns in a high-acuity unit to identify compliance gaps and support quality improvement. Escalate findings promptly in line with safety and regulatory standards. Collaborate with interdisciplinary teams on evidence-based treatment plans aligned with institutional policy.</p>
+      </div>
+      <div class="job">
+        <h3>Data Quality Analyst</h3>
+        <div class="where">Texoma Medical Center, Denison, TX, Sep 2023 to Jun 2025</div>
+        <p>Audit datasets and clinical documentation for accuracy and completeness, checking records against institutional and state reporting requirements. Investigate discrepancies in treatment response data and documentation, identifying risk indicators that need timely escalation. Check data accuracy and completeness during the rollout of new clinical technologies, helping align staff with updated protocols and safety standards.</p>
+      </div>
+      <div class="job">
+        <h3>Additional Registered Nurse Experience</h3>
+        <p>USMD Hospital at Arlington, Jun 2023 to Jan 2024. North Central Surgical Center, Jun 2022 to Jun 2023.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="sec">Education and licenses</h2>
+    <div class="edu-grid">
+      <div class="edu">
+        <h3>Eastern University</h3>
+        <p><strong>MBA in Organizational Leadership, minor in Project Management</strong>, and <strong>MS in Data Science</strong>. Graduating May 2027.</p>
+      </div>
+      <div class="edu">
+        <h3>Oak Point University</h3>
+        <p><strong>BSN, Bachelor of Science in Nursing</strong>, Illinois.</p>
+      </div>
+    </div>
+    <div class="license-line">Licenses: Registered Nurse — Texas (Multistate Compact), New York, District of Columbia, Michigan, Oregon, California</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <strong style="font-family:'Newsreader',Georgia,serif;font-size:20px">Adewunmi F. Akinsanya</strong>
+        <p>Data engineering and data science, based in Lewisville, TX. Open to remote and Dallas-Fort Worth roles in data engineering, data science, and AI across healthcare, pharmaceutical, cosmetic and other data driven industries.</p>
+      </div>
+      <a class="btn btn-primary" style="background:var(--teal);color:#fff" href="https://www.linkedin.com/in/adewunmi-a-b8b508146" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
